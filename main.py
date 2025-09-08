@@ -28,13 +28,12 @@ colors = {
 # Tracking Variables
 motion_history = deque(maxlen=30)
 standing_duration = {}
-abnormal_threshold = 10 # seconds threshold for standing
-gathering_threshold = 3 # number of people threshold for standing
-proximity_threshold = 100 # pixels threshold for proximity between people
+abnormal_threshold = 10
+gathering_threshold = 3
+proximity_threshold = 100
 
-# Background Subtraction params
-motion_threshold = 2000 # threshold for motion detection
-crowd_density_threshold = 0.3 # threshold for motion detection
+motion_threshold = 2000
+crowd_density_threshold = 0.3
 activity_thresholds = {
     "Creeping": 0.25,
     "crawling": 0.2,
@@ -52,10 +51,9 @@ backSub = cv2.createBackgroundSubtractorMOG2(history=500, varThreshold=16, detec
 output_folder = "outputs"
 os.makedirs(output_folder, exist_ok=True)
 
-# cap = cv2.VideoCapture(0)
-cap = cv2.VideoCapture("rtsp://localhost:8554/bars")
+cap = cv2.VideoCapture(0)
+# cap = cv2.VideoCapture("rtsp://localhost:8554/bars")
 
-# Video writer setup for saving output
 frame_width = 1280
 frame_height = 720
 fps = int(cap.get(cv2.CAP_PROP_FPS))
@@ -89,7 +87,6 @@ def trigger_alert(activity_type):
         # winsound.Beep(alert["frequency"], alert["duration"])
         last_alert_time = current_time
 
-        # Log alert
         with open("abnormal_activity_log.txt", "a") as f:
             timestamp = datetime.fromtimestamp(current_time).strftime("%Y-%m-%d %H:%M:%S")
             f.write(f"{timestamp} - ALERT: Abnormal {activity_type} detected\n")
@@ -100,7 +97,6 @@ def calculate_distance(point1, point2):
 def analyze_crowd_behavior(frame):
     fgMask = backSub.apply(frame)
 
-    # removing noise
     kernel = np.ones((5, 5), np.uint8)
     fgMask = cv2.morphologyEx(fgMask, cv2.MORPH_OPEN, kernel)
     fgMask = cv2.morphologyEx(fgMask, cv2.MORPH_CLOSE, kernel)
@@ -114,14 +110,11 @@ def analyze_crowd_behavior(frame):
     return is_crowd, fgMask, crowd_density_c
 
 def is_activity_abnormal(activity, crowd_density_c, sudden_movement_s):
-    """Determine if an activity is abnormal based on its crowd density or always abnormal"""
 
-    # always abnormal
     always_abnormal_activity = {"fighting", "robbery", "armed", "lying_down"}
     if activity in always_abnormal_activity:
         return True
 
-    # standing and walking are only abnormal when sudden movement
     if activity in {"standing", "walking"}:
         return sudden_movement_s
 
@@ -166,7 +159,6 @@ def detect_sudden_movement(prev_boxes_p, current_boxes_c):
     return False
 
 
-# Heatmap
 heatmap =None
 trajectories = defaultdict(list)
 
@@ -183,7 +175,6 @@ def save_abnormal_frames(frame, activity):
     filename = os.path.join(abnormal_frames_folder, f"abnormal_{activity}_{timestamp}.jpg")
     cv2.imwrite(filename, frame)
 
-# generate and save heatmap
 def save_heatmap(hm, timestamp=None):
     # if heatmap is None:
     #     print("No heatmap to save")
@@ -212,7 +203,6 @@ def track_people(prev_gray_p, curr_gray, prev_boxes_p, trajectories_t):
     prev_points = np.array([((box[0] + box[2]) // 2, (box[1] + box[3]) // 2) for box in prev_boxes], dtype=np.float32)
     curr_points, status, _ = cv2.calcOpticalFlowPyrLK(prev_gray_p, curr_gray, prev_points, None)
 
-    # update trajectories
     for i, (new, old) in enumerate(zip(curr_points, prev_points)):
         if status[i]:
             trajectories_t[i].append((int(new[0]), int(new[1])))
@@ -222,7 +212,7 @@ def track_people(prev_gray_p, curr_gray, prev_boxes_p, trajectories_t):
 # Main Loop
 prev_gray = None
 last_heatmap_time = time.time()
-heatmap_interval = 30 # interval in seconds to save heatmaps
+heatmap_interval = 10 # interval in seconds to save heatmaps
 
 while True:
     ret, img = cap.read()
@@ -236,11 +226,9 @@ while True:
     img = cv2.resize(img, (1280, 720))
     gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
 
-    # Analyze crowd
     is_crowded, fg_mask, crowd_density = analyze_crowd_behavior(img)
     heatmap = update_heatmap(heatmap, fg_mask)
 
-    # Save heatmap every 30s
     current_time = time.time()
     if current_time - last_heatmap_time > heatmap_interval:
         save_heatmap(heatmap)
