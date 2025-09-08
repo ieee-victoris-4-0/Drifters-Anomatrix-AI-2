@@ -67,10 +67,10 @@ prev_boxes = []
 start_time = time.time()
 
 ALERT_SETTING = {
-    "running": {"frequency": 2500, "duration": 1000},  # 1 second beep for abnormal running
-    "fighting": {"frequency": 3000, "duration": 1500}, # 1.5 second beep for fighting
-    "robbery": {"frequency": 3500, "duration": 2000},  # 2 second beep for robbery
-    "armed": {"frequency": 4000, "duration": 2000}     # 2 second beep for armed detection
+    "running": {"frequency": 2500, "duration": 1000}, 
+    "fighting": {"frequency": 3000, "duration": 1500},
+    "robbery": {"frequency": 3500, "duration": 2000}, 
+    "armed": {"frequency": 4000, "duration": 2000}   
 }
 
 last_alert_time = 0

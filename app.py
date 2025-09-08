@@ -1,319 +1,176 @@
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
-from typing import Dict, List, Optional
-import uvicorn
-import asyncio
+from ultralytics import YOLO
 import cv2
 import numpy as np
-from collections import deque
-import time
-import datetime
-from datetime import datetime
 import threading
-from ultralytics import YOLO
-import logging
+import time
+import os
+import base64
+import requests
 
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
-
-app = FastAPI(title="Anomatrix", version="1.0")
+app = FastAPI()
 
 model = YOLO("models/best_yolov8x.pt", task="detect")
-class_names = model.names
 
-active_streams: Dict[str, 'CameraStream'] = {}
+cameras = {}
+results = {}
 
-class CameraRequest(BaseModel):
-    cam_id: str
-    rtsp_url: str
+os.makedirs("heatmaps", exist_ok=True)
 
+BACKEND_API_URL = "http://drifters.runasp.net/api/Home/rtsp"
 
-class DetectionResult(BaseModel):
-    class_name: str
-    confidence: float
-    is_abnormal: bool
-
-
-class StreamResponse(BaseModel):
-    timestamp: str
+class CameraResult(BaseModel):
+    camera_id: int
     status: str
-    detections: List[DetectionResult]
     crowd_density: float
+    activity_type: str
+    threshold: float
+    heatmap: str
 
+def get_cameras_from_backend():
+    try:
+        response = requests.get(BACKEND_API_URL, timeout=10)
+        if response.status_code == 200:
+            return response.json()
+        else:
+            print(f"Failed to fetch cameras: {response.status_code}")
+            return []
+    except Exception as e:
+        print(f"Error fetching cameras: {e}")
+        return []
 
-class CameraStream:
-    def __init__(self, cam_id: str, rtsp_url: str):
-        self.cam_id = cam_id
-        self.rtsp_url = rtsp_url
-        self.cap = None
-        self.is_running = False
-        self.latest_result = None
-        self.thread = None
-
-        self.motion_history = deque(maxlen=30)
-        self.standing_duration = {}
-        self.abnormal_threshold = 10
-        self.gathering_threshold = 3
-        self.proximity_threshold = 100
-        self.motion_threshold = 2000
-        self.crowd_density_threshold = 0.3
-
-        self.activity_thresholds = {
-            "Creeping": 0.25,
-            "crawling": 0.2,
-            "crawling_with_weapon": 0.15,
-            "crouching": 0.1,
-            "crouching_with_weapon": 0.2,
-            "cycling": 0.05,
-            "motor_bike": 0.3,
-            "walking": 0.05,
-            "walking_with_weapon": 0.2
-        }
-
-        self.backSub = cv2.createBackgroundSubtractorMOG2(history=500, varThreshold=16, detectShadows=True)
-        self.prev_boxes = []
-        self.prev_gray = None
-        self.heatmap = None
-
-    def start_stream(self):
-        if self.is_running:
-            return
-
-        try:
-            self.cap = cv2.VideoCapture(self.rtsp_url)
-            if not self.cap.isOpened():
-                raise Exception(f"Failed to open camera stream: {self.rtsp_url}")
-
-            self.is_running = True
-            self.thread = threading.Thread(target=self._process_stream, daemon=True)
-            self.thread.start()
-            logger.info(f"Started stream for camera {self.cam_id}")
-
-        except Exception as e:
-            logger.error(f"Error starting stream for camera {self.cam_id}: {str(e)}")
-            raise
-
-    def stop_stream(self):
-        self.is_running = False
-        if self.cap:
-            self.cap.release()
-        logger.info(f"Stopped stream for camera {self.cam_id}")
-
-    def calculate_distance(self, point1, point2):
-        return np.sqrt((point1[0] - point2[0]) ** 2 + (point1[1] - point2[1]) ** 2)
-
-    def analyze_crowd_behavior(self, frame):
-        fgMask = self.backSub.apply(frame)
-
-        kernel = np.ones((5, 5), np.uint8)
-        fgMask = cv2.morphologyEx(fgMask, cv2.MORPH_OPEN, kernel)
-        fgMask = cv2.morphologyEx(fgMask, cv2.MORPH_CLOSE, kernel)
-
+def process_camera(camera_id, rtsp_url):
+    cap = cv2.VideoCapture(rtsp_url)
+    heatmap = None
+    backSub = cv2.createBackgroundSubtractorMOG2()
+    
+    while cameras.get(camera_id, {}).get('active', False):
+        ret, frame = cap.read()
+        if not ret:
+            time.sleep(1)
+            continue
+            
+        frame = cv2.resize(frame, (1280, 720))
+        
+        fgMask = backSub.apply(frame)
         motion_pixels = cv2.countNonZero(fgMask)
         total_pixels = frame.shape[0] * frame.shape[1]
-        crowd_density = motion_pixels / total_pixels
+        crowd_density = round(motion_pixels / total_pixels, 3)
+        
+        if heatmap is None:
+            heatmap = np.zeros(fgMask.shape, dtype=np.float32)
+        heatmap += fgMask.astype(np.float32)
+        
+        detections = model(frame)
+        activity_type = "normal"
+        threshold = 0.5
+        status = "Normal"
+        
+        for r in detections:
+            if r.boxes is not None:
+                for box in r.boxes:
+                    cls_id = int(box.cls)
+                    activity = model.names[cls_id]
+                    
+                    abnormal_activities = ["fighting", "robbery", "armed", "crawling_with_weapon", "walking_with_weapon"]
+                    if activity in abnormal_activities:
+                        activity_type = activity
+                        threshold = float(box.conf)
+                        status = "Abnormal"
+                        break
+        
+        heatmap_normalized = cv2.normalize(heatmap, None, 0, 255, cv2.NORM_MINMAX)
+        heatmap_colored = cv2.applyColorMap(heatmap_normalized.astype(np.uint8), cv2.COLORMAP_JET)
+        _, buffer = cv2.imencode('.jpg', heatmap_colored)
+        heatmap_b64 = base64.b64encode(buffer).decode('utf-8')
+        
+        results[camera_id] = {
+            "camera_id": camera_id,
+            "status": status,
+            "crowd_density": crowd_density,
+            "activity_type": activity_type,
+            "threshold": round(threshold, 3),
+            "heatmap": heatmap_b64
+        }
+        
+        time.sleep(1)
+    
+    cap.release()
 
-        is_crowd = crowd_density > self.crowd_density_threshold
+def update_cameras_from_backend():
+    camera_data = get_cameras_from_backend()
+    
+    if not camera_data:
+        return
+    
+    current_cameras = []
+    for cam in camera_data:
+        camera_id = cam.get('id')
+        rtsp_url = cam.get('rtsp')
+        
+        if camera_id and rtsp_url:
+            current_cameras.append((camera_id, rtsp_url))
+    
+    current_ids = [cam_id for cam_id, _ in current_cameras]
+    for cam_id in list(cameras.keys()):
+        if cam_id not in current_ids:
+            cameras[cam_id]['active'] = False
+            del cameras[cam_id]
+            print(f"Removed camera {cam_id}")
+    
+    for camera_id, rtsp_url in current_cameras:
+        if camera_id not in cameras:
+            cameras[camera_id] = {'rtsp_url': rtsp_url, 'active': True}
+            thread = threading.Thread(target=process_camera, 
+                                    args=(camera_id, rtsp_url), 
+                                    daemon=True)
+            thread.start()
+            print(f"Added camera {camera_id}")
 
-        return is_crowd, fgMask, crowd_density
+def background_camera_updater():
+    while True:
+        try:
+            update_cameras_from_backend()
+            time.sleep(30)
+        except Exception as e:
+            print(f"Error in background updater: {e}")
+            time.sleep(30)
 
-    def is_activity_abnormal(self, activity, crowd_density, sudden_movement):
-        always_abnormal_activities = {"fighting", "robbery", "armed", "lying_down"}
-        if activity in always_abnormal_activities:
-            return True
+@app.on_event("startup")
+async def startup_event():
+    update_cameras_from_backend()
+    
+    thread = threading.Thread(target=background_camera_updater, daemon=True)
+    thread.start()
+    print("Started automatic camera fetching from backend")
 
-        if activity in {"standing", "walking"}:
-            return sudden_movement
+@app.get("/")
+def root():
+    return {"message": "Anomatrix"}
 
-        threshold = self.activity_thresholds.get(activity, 0.3)
-        return crowd_density > threshold
+@app.get("/results")
+def get_all_results():
+    return list(results.values())
 
-    def detect_sudden_movement(self, prev_boxes, current_boxes):
-        if len(prev_boxes) == 0 or len(current_boxes) == 0:
-            return False
+@app.get("/results/{camera_id}")
+def get_camera_result(camera_id: int):
+    if camera_id not in results:
+        raise HTTPException(status_code=404, detail="Camera not found")
+    return results[camera_id]
 
-        for prev_box, curr_box in zip(prev_boxes, current_boxes):
-            prev_center = ((prev_box[0] + prev_box[2]) // 2, (prev_box[1] + prev_box[3]) // 2)
-            curr_center = ((curr_box[0] + curr_box[2]) // 2, (curr_box[1] + curr_box[3]) // 2)
-
-            distance = self.calculate_distance(prev_center, curr_center)
-            if distance > self.proximity_threshold:
-                return True
-        return False
-
-    def _process_stream(self):
-        count = 0
-
-        while self.is_running:
-            try:
-                ret, frame = self.cap.read()
-                if not ret:
-                    logger.warning(f"Failed to read frame from camera {self.cam_id}")
-                    continue
-
-                count += 1
-                if count % 3 != 0:
-                    continue
-
-                frame = cv2.resize(frame, (1280, 720))
-                gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-
-                is_crowded, fg_mask, crowd_density = self.analyze_crowd_behavior(frame)
-
-                results = model(frame)
-                current_boxes = []
-                detections = []
-                abnormal_activities = []
-
-                sudden_movement = self.detect_sudden_movement(self.prev_boxes, current_boxes)
-
-                for r in results:
-                    boxes = r.boxes
-
-                    for box in boxes:
-                        cls_id = int(box.cls)
-                        class_label = class_names[cls_id]
-                        confidence = float(box.conf)
-
-                        x1, y1, x2, y2 = map(int, box.xyxy[0])
-                        current_boxes.append((x1, y1, x2, y2, class_label))
-
-                        is_abnormal = self.is_activity_abnormal(class_label, crowd_density, sudden_movement)
-
-                        detection = DetectionResult(
-                            class_name=class_label,
-                            confidence=confidence,
-                            is_abnormal=is_abnormal
-                        )
-                        detections.append(detection)
-
-                        if is_abnormal:
-                            abnormal_activities.append(class_label)
-
-                self.prev_boxes = current_boxes.copy()
-                self.prev_gray = gray
-
-                # Create response
-                overall_status = "ABNORMAL" if abnormal_activities else "NORMAL"
-
-                self.latest_result = StreamResponse(
-                    timestamp=datetime.now().isoformat(),
-                    status=overall_status,
-                    detections=detections,
-                    crowd_density=round(crowd_density, 2)
-                )
-
-                time.sleep(0.1)
-
-            except Exception as e:
-                logger.error(f"Error processing frame for camera {self.cam_id}: {str(e)}")
-                continue
-
-    def get_latest_result(self) -> Optional[StreamResponse]:
-        return self.latest_result
-
-
-@app.post("/start_stream")
-async def start_camera_stream(request: CameraRequest):
-    try:
-        if request.cam_id in active_streams:
-            raise HTTPException(status_code=400, detail=f"Stream {request.cam_id} already active")
-
-        stream = CameraStream(request.cam_id, request.rtsp_url)
-        stream.start_stream()
-
-        active_streams[request.cam_id] = stream
-
-        return {"message": f"Stream {request.cam_id} started successfully"}
-
-    except Exception as e:
-        logger.error(f"Error starting stream {request.cam_id}: {str(e)}")
-        raise HTTPException(status_code=500, detail=str(e))
-
-
-@app.delete("/stop_stream/{cam_id}")
-async def stop_camera_stream(cam_id: str):
-    try:
-        if cam_id not in active_streams:
-            raise HTTPException(status_code=404, detail=f"Stream {cam_id} not found")
-
-        active_streams[cam_id].stop_stream()
-        del active_streams[cam_id]
-
-        return {"message": f"Stream {cam_id} stopped successfully"}
-
-    except Exception as e:
-        logger.error(f"Error stopping stream {cam_id}: {str(e)}")
-        raise HTTPException(status_code=500, detail=str(e))
-
-
-@app.get("/stream_status/{cam_id}")
-async def get_stream_status(cam_id: str) -> StreamResponse:
-    try:
-        if cam_id not in active_streams:
-            raise HTTPException(status_code=404, detail=f"Stream {cam_id} not found")
-
-        stream = active_streams[cam_id]
-        result = stream.get_latest_result()
-
-        if result is None:
-            # Return default response if no detection yet
-            return StreamResponse(
-                timestamp=datetime.now().isoformat(),
-                status="NORMAL",
-                detections=[],
-                crowd_density=0.0
-            )
-
-        return result
-
-    except Exception as e:
-        logger.error(f"Error getting status for stream {cam_id}: {str(e)}")
-        raise HTTPException(status_code=500, detail=str(e))
-
-
-@app.get("/active_streams")
-async def list_active_streams():
+@app.get("/cameras")
+def get_active_cameras():
     return {
-        "active_streams": list(active_streams.keys()),
-        "total_count": len(active_streams)
+        "active_cameras": list(cameras.keys()),
+        "count": len(cameras)
     }
 
-
-@app.get("/stream_results/{cam_id}")
-async def stream_results(cam_id: str):
-    if cam_id not in active_streams:
-        raise HTTPException(status_code=404, detail=f"Stream {cam_id} not found")
-
-    async def generate_results():
-        stream = active_streams[cam_id]
-        last_result = None
-
-        while cam_id in active_streams:
-            current_result = stream.get_latest_result()
-
-            if current_result != last_result:
-                if current_result:
-                    yield f"data: {current_result.json()}\n\n"
-                last_result = current_result
-
-            await asyncio.sleep(1)  # Check every second
-
-    return StreamingResponse(
-        generate_results(),
-        media_type="text/plain",
-        headers={"Cache-Control": "no-cache", "Connection": "keep-alive"}
-    )
-
-
-@app.on_event("shutdown")
-async def shutdown_event():
-    logger.info("Shutting down API, stopping all streams...")
-    for cam_id in list(active_streams.keys()):
-        active_streams[cam_id].stop_stream()
-    active_streams.clear()
-
+@app.post("/refresh_cameras")
+def refresh_cameras():
+    update_cameras_from_backend()
+    return {"message": f"Refreshed cameras. Now processing {len(cameras)} cameras"}
 
 if __name__ == "__main__":
+    import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=8000)
