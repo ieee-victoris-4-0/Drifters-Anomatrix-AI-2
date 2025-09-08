@@ -52,7 +52,7 @@ output_folder = "outputs"
 os.makedirs(output_folder, exist_ok=True)
 
 cap = cv2.VideoCapture(0)
-# cap = cv2.VideoCapture("rtsp://localhost:8554/bars")
+# cap = cv2.VideoCapture("https://youtube.com/live/-Alu87gy4os?feature=share")
 
 frame_width = 1280
 frame_height = 720
