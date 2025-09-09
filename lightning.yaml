@@ -1,0 +1,4 @@
+name: anomatrix-api
+compute_config:
+  - name: gpu-fast
+    disk_size: 50
