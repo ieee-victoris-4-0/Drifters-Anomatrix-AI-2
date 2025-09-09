@@ -51,7 +51,7 @@ output_folder = "outputs"
 os.makedirs(output_folder, exist_ok=True)
 
 # cap = cv2.VideoCapture(0)
-cap = cv2.VideoCapture("https://www.pexels.com/download/video/854281/")
+cap = cv2.VideoCapture("https://www.pexels.com/download/video/30284840/")
 
 frame_width = 1280
 frame_height = 720
@@ -283,12 +283,11 @@ while True:
 
             if is_abnormal:
                 abnormal_activities.append(class_label)
-                save_abnormal_frames(img, class_label) # saving abnormal frame
+                save_abnormal_frames(img, class_label)
 
                 if class_label in ALERT_SETTING:
                     trigger_alert(class_label)
 
-        # track people with optical view
         trajectories = track_people(prev_gray, gray, prev_boxes, trajectories)
 
         prev_boxes = current_boxes.copy()
