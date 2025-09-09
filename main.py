@@ -25,7 +25,6 @@ colors = {
     "walking_with_weapon": {"normal": (0, 255, 128), "abnormal": (0, 0, 255)}  # Light Green / Red
 }
 
-# Tracking Variables
 motion_history = deque(maxlen=30)
 standing_duration = {}
 abnormal_threshold = 10
@@ -51,14 +50,14 @@ backSub = cv2.createBackgroundSubtractorMOG2(history=500, varThreshold=16, detec
 output_folder = "outputs"
 os.makedirs(output_folder, exist_ok=True)
 
-cap = cv2.VideoCapture(0)
-# cap = cv2.VideoCapture("https://youtube.com/live/-Alu87gy4os?feature=share")
+# cap = cv2.VideoCapture(0)
+cap = cv2.VideoCapture("https://www.pexels.com/download/video/854281/")
 
 frame_width = 1280
 frame_height = 720
 fps = int(cap.get(cv2.CAP_PROP_FPS))
 timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-output_video_path = os.path.join(output_folder, f"anomaly_detection_output_{timestamp}.mp4")
+output_video_path = os.path.join(output_folder, f"detection_output_{timestamp}.mp4")
 fourcc = cv2.VideoWriter_fourcc(*'mp4v')
 out = cv2.VideoWriter(output_video_path, fourcc, fps, (frame_width, frame_height))
 
@@ -74,7 +73,7 @@ ALERT_SETTING = {
 }
 
 last_alert_time = 0
-ALERT_COOLDOWN = 2 # seconds between alerts
+ALERT_COOLDOWN = 2
 
 def trigger_alert(activity_type):
     global last_alert_time
@@ -209,10 +208,9 @@ def track_people(prev_gray_p, curr_gray, prev_boxes_p, trajectories_t):
 
     return trajectories_t
 
-# Main Loop
 prev_gray = None
 last_heatmap_time = time.time()
-heatmap_interval = 10 # interval in seconds to save heatmaps
+heatmap_interval = 10
 
 while True:
     ret, img = cap.read()
