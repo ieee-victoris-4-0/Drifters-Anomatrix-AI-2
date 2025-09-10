@@ -51,7 +51,7 @@ output_folder = "outputs"
 os.makedirs(output_folder, exist_ok=True)
 
 # cap = cv2.VideoCapture(0)
-cap = cv2.VideoCapture("https://www.pexels.com/download/video/30284840/")
+cap = cv2.VideoCapture("rtsp://192.168.1.8:8080/h264_ulaw.sdp")
 
 frame_width = 1280
 frame_height = 720
@@ -175,9 +175,9 @@ def save_abnormal_frames(frame, activity):
     cv2.imwrite(filename, frame)
 
 def save_heatmap(hm, timestamp=None):
-    # if heatmap is None:
-    #     print("No heatmap to save")
-    #     return
+    if hm is None:
+        print("No heatmap to save")
+        return
 
     heatmap_normalized = cv2.normalize(hm, None, 0, 255, cv2.NORM_MINMAX)
     heatmap_colored = cv2.applyColorMap(heatmap_normalized.astype(np.uint8), cv2.COLORMAP_JET)
@@ -326,7 +326,8 @@ while True:
         if cv2.waitKey(1) & 0xFF == ord('q'):
             break
 
-save_heatmap(heatmap)
+if heatmap is not None:
+    save_heatmap(heatmap)
 
 out.release()
 cap.release()
