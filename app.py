@@ -55,14 +55,6 @@ activity_thresholds = {
     "walking_with_weapon": 0.2
 }
 
-ALERT_SETTING = {
-    "fighting": {"frequency": 2500, "duration": 1000}, 
-    "robbery": {"frequency": 3000, "duration": 1500},
-    "armed": {"frequency": 3500, "duration": 2000},
-    "crawling_with_weapon": {"frequency": 4000, "duration": 2000},
-    "crouching_with_weapon": {"frequency": 4000, "duration": 1500}
-}
-
 cameras_data: Dict[int, CameraInfo] = {}
 camera_processors: Dict[int, 'CameraProcessor'] = {}
 detection_results: Dict[int, DetectionResult] = {}
