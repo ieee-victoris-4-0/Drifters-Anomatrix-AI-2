@@ -317,7 +317,7 @@ class CameraProcessor:
         return False
     
     def _is_activity_abnormal(self, activity, crowd_density, sudden_movement, activity_duration=0):
-        always_abnormal_activities = {"fighting", "robbery", "crawling_with_weapon", "crouching_with_weapon", "walking_with_weapon", "armed"}
+        always_abnormal_activities = {"fighting", "crawling_with_weapon", "crouching_with_weapon", "walking_with_weapon"}
         if activity in always_abnormal_activities:
             return True
         
