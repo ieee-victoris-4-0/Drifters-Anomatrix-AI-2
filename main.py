@@ -7,22 +7,20 @@ import time
 import datetime
 from datetime import datetime
 import os
-import winsound
-import threading
 
 model = YOLO("models/best_yolov8x.pt", task="detect")
 class_names = model.names
 
 colors = {
-    "Creeping": {"normal": (0, 255, 0), "abnormal": (0, 165, 255)},  # Green / Orange
-    "crawling": {"normal": (255, 0, 0), "abnormal": (0, 0, 255)},  # Blue / Red
-    "crawling_with_weapon": {"normal": (255, 255, 0), "abnormal": (0, 0, 255)},  # Cyan / Red
-    "crouching": {"normal": (128, 0, 128), "abnormal": (0, 0, 255)},  # Purple / Red
-    "crouching_with_weapon": {"normal": (0, 255, 255), "abnormal": (0, 0, 255)},  # Yellow / Red
-    "cycling": {"normal": (255, 165, 0), "abnormal": (0, 0, 255)},  # Orange / Red
-    "motor_bike": {"normal": (0, 128, 255), "abnormal": (0, 0, 255)},  # Light Orange / Red
-    "walking": {"normal": (128, 128, 128), "abnormal": (0, 0, 255)},  # Gray / Red
-    "walking_with_weapon": {"normal": (0, 255, 128), "abnormal": (0, 0, 255)}  # Light Green / Red
+    "Creeping": {"normal": (0, 255, 0), "abnormal": (0, 165, 255)},
+    "crawling": {"normal": (255, 0, 0), "abnormal": (0, 0, 255)},
+    "crawling_with_weapon": {"normal": (255, 255, 0), "abnormal": (0, 0, 255)},
+    "crouching": {"normal": (128, 0, 128), "abnormal": (0, 0, 255)},
+    "crouching_with_weapon": {"normal": (0, 255, 255), "abnormal": (0, 0, 255)},
+    "cycling": {"normal": (255, 165, 0), "abnormal": (0, 0, 255)},
+    "motor_bike": {"normal": (0, 128, 255), "abnormal": (0, 0, 255)},
+    "walking": {"normal": (128, 128, 128), "abnormal": (0, 0, 255)},
+    "walking_with_weapon": {"normal": (0, 255, 128), "abnormal": (0, 0, 255)}
 }
 
 motion_history = deque(maxlen=30)
@@ -50,8 +48,8 @@ backSub = cv2.createBackgroundSubtractorMOG2(history=500, varThreshold=16, detec
 output_folder = "outputs"
 os.makedirs(output_folder, exist_ok=True)
 
-# cap = cv2.VideoCapture(0)
-cap = cv2.VideoCapture("rtsp://192.168.1.8:8080/h264_ulaw.sdp")
+cap = cv2.VideoCapture(0)
+# cap = cv2.VideoCapture("rtsp://192.168.1.8:8080/h264_ulaw.sdp")
 
 frame_width = 1280
 frame_height = 720
@@ -83,7 +81,6 @@ def trigger_alert(activity_type):
         current_time - last_alert_time >= ALERT_COOLDOWN):
 
         alert = ALERT_SETTING.get(activity_type)
-        # winsound.Beep(alert["frequency"], alert["duration"])
         last_alert_time = current_time
 
         with open("abnormal_activity_log.txt", "a") as f:
