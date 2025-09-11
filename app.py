@@ -422,7 +422,7 @@ async def health_check():
 async def get_cameras():
     return list(cameras_data.values())
 
-@app.get("/resuts", response_model=List[DetectionResult])
+@app.get("/results", response_model=List[DetectionResult])
 async def get_all_detections():
     return list(detection_results.values())
 
