@@ -408,7 +408,7 @@ async def shutdown_event():
 
 @app.get("/")
 async def root():
-    return {"message": "Multi-Camera Detection API", "version": "1.0.0"}
+    return {"message": "Anomatrix", "version": "2.0.0"}
 
 @app.get("/health")
 async def health_check():
