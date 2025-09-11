@@ -1,0 +1,97 @@
+2025-09-11 23:13:07,432 - __main__ - INFO - YOLO model loaded successfully with 11 classes
+2025-09-11 23:13:07,490 - __main__ - INFO - Starting Anomatrix API...
+2025-09-11 23:13:17,899 - __main__ - ERROR - Failed to fetch cameras: HTTP 401
+2025-09-11 23:13:17,900 - __main__ - INFO - API started successfully
+2025-09-11 23:13:18,401 - __main__ - ERROR - Failed to fetch cameras: HTTP 401
+2025-09-11 23:13:48,986 - __main__ - ERROR - Failed to fetch cameras: HTTP 401
+2025-09-11 23:14:19,490 - __main__ - ERROR - Failed to fetch cameras: HTTP 401
+2025-09-11 23:14:37,586 - __main__ - ERROR - Failed to fetch cameras: HTTP 401
+2025-09-11 23:14:50,390 - __main__ - ERROR - Failed to fetch cameras: HTTP 401
+2025-09-11 23:15:21,069 - __main__ - ERROR - Failed to fetch cameras: HTTP 503
+2025-09-11 23:15:51,518 - __main__ - ERROR - Failed to fetch cameras: HTTP 503
+2025-09-11 23:16:23,465 - __main__ - ERROR - Failed to fetch cameras: HTTP 503
+2025-09-11 23:16:55,102 - __main__ - ERROR - Failed to fetch cameras: HTTP 500
+2025-09-11 23:17:26,582 - __main__ - ERROR - Failed to fetch cameras: HTTP 500
+2025-09-11 23:17:57,056 - __main__ - ERROR - Failed to fetch cameras: HTTP 500
+2025-09-11 23:18:28,880 - __main__ - ERROR - Failed to fetch cameras: HTTP 500
+2025-09-11 23:19:00,346 - __main__ - ERROR - Failed to fetch cameras: HTTP 500
+2025-09-11 23:19:04,347 - __main__ - INFO - Shutting down...
+2025-09-11 23:19:04,426 - __main__ - INFO - Shutdown complete
+2025-09-11 23:19:04,427 - __main__ - INFO - Camera refresh task cancelled
+2025-09-11 23:42:21,151 - __main__ - INFO - Starting Anomatrix API...
+2025-09-11 23:42:21,620 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-11 23:42:22,623 - __main__ - ERROR - Failed to start RTSP capture for camera 1
+2025-09-11 23:42:22,624 - __main__ - ERROR - Failed to start camera 1
+2025-09-11 23:42:22,625 - __main__ - INFO - API started successfully
+2025-09-11 23:42:23,088 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-11 23:42:25,896 - __main__ - INFO - Connected to RTSP stream: rtsp://192.168.1.8:8080/h264.sdp
+2025-09-11 23:42:36,798 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-11 23:42:53,528 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-11 23:43:23,914 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-11 23:43:59,456 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-11 23:44:35,378 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-11 23:45:11,581 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-11 23:45:56,927 - __main__ - ERROR - Timeout while fetching cameras from backend
+2025-09-11 23:46:27,439 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-11 23:46:46,325 - __main__ - WARNING - Failed to read frame from rtsp://192.168.1.8:8080/h264.sdp
+2025-09-11 23:46:58,975 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-11 23:47:29,398 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-11 23:47:44,994 - __main__ - INFO - Shutting down...
+2025-09-11 23:47:45,075 - __main__ - INFO - Shutdown complete
+2025-09-11 23:47:45,076 - __main__ - INFO - Camera refresh task cancelled
+2025-09-11 23:47:53,569 - __main__ - INFO - Starting Anomatrix API...
+2025-09-11 23:47:54,064 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-11 23:47:55,067 - __main__ - ERROR - Failed to start RTSP capture for camera 1
+2025-09-11 23:47:55,068 - __main__ - ERROR - Failed to start camera 1
+2025-09-11 23:47:55,068 - __main__ - INFO - API started successfully
+2025-09-11 23:47:55,485 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-11 23:47:58,116 - __main__ - INFO - Connected to RTSP stream: rtsp://192.168.1.8:8080/h264.sdp
+2025-09-11 23:47:58,117 - __main__ - WARNING - Failed to read frame from rtsp://192.168.1.8:8080/h264.sdp
+2025-09-11 23:48:03,081 - __main__ - INFO - Connected to RTSP stream: rtsp://192.168.1.8:8080/h264.sdp
+2025-09-11 23:48:27,979 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-11 23:48:29,676 - __main__ - WARNING - Failed to read frame from rtsp://192.168.1.8:8080/h264.sdp
+2025-09-11 23:48:35,223 - __main__ - INFO - Shutting down...
+2025-09-11 23:48:35,307 - __main__ - INFO - Shutdown complete
+2025-09-11 23:48:35,308 - __main__ - INFO - Camera refresh task cancelled
+2025-09-12 00:04:19,697 - __main__ - INFO - Starting Anomatrix API...
+2025-09-12 00:04:20,266 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-12 00:04:30,276 - __main__ - ERROR - Failed to establish connection within 10 seconds for rtsp://192.168.1.8:8080/h264.sdp
+2025-09-12 00:04:30,277 - __main__ - ERROR - Failed to start RTSP capture for camera 1
+2025-09-12 00:04:30,279 - __main__ - ERROR - Failed to start camera 1
+2025-09-12 00:04:30,280 - __main__ - INFO - API started successfully
+2025-09-12 00:04:41,414 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-12 00:04:50,270 - __main__ - WARNING - Reconnection attempt 1/5 in 2s for rtsp://192.168.1.8:8080/h264.sdp
+2025-09-12 00:04:53,601 - __main__ - INFO - Successfully connected to RTSP stream: rtsp://192.168.1.8:8080/h264.sdp
+2025-09-12 00:05:11,893 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-12 00:05:33,896 - __main__ - WARNING - Failed to read frame from rtsp://192.168.1.8:8080/h264.sdp
+2025-09-12 00:05:33,996 - __main__ - WARNING - Failed to read frame from rtsp://192.168.1.8:8080/h264.sdp
+2025-09-12 00:05:34,098 - __main__ - WARNING - Failed to read frame from rtsp://192.168.1.8:8080/h264.sdp
+2025-09-12 00:05:34,199 - __main__ - WARNING - Failed to read frame from rtsp://192.168.1.8:8080/h264.sdp
+2025-09-12 00:05:34,299 - __main__ - WARNING - Failed to read frame from rtsp://192.168.1.8:8080/h264.sdp
+2025-09-12 00:05:34,401 - __main__ - WARNING - Failed to read frame from rtsp://192.168.1.8:8080/h264.sdp
+2025-09-12 00:05:34,501 - __main__ - WARNING - Failed to read frame from rtsp://192.168.1.8:8080/h264.sdp
+2025-09-12 00:05:34,602 - __main__ - WARNING - Failed to read frame from rtsp://192.168.1.8:8080/h264.sdp
+2025-09-12 00:05:34,702 - __main__ - WARNING - Failed to read frame from rtsp://192.168.1.8:8080/h264.sdp
+2025-09-12 00:05:34,803 - __main__ - WARNING - Failed to read frame from rtsp://192.168.1.8:8080/h264.sdp
+2025-09-12 00:05:34,803 - __main__ - ERROR - Too many consecutive errors for rtsp://192.168.1.8:8080/h264.sdp, resetting connection
+2025-09-12 00:05:43,256 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-12 00:06:05,856 - __main__ - WARNING - Reconnection attempt 1/5 in 2s for rtsp://192.168.1.8:8080/h264.sdp
+2025-09-12 00:06:13,673 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-12 00:06:37,901 - __main__ - WARNING - Reconnection attempt 2/5 in 4s for rtsp://192.168.1.8:8080/h264.sdp
+2025-09-12 00:06:44,116 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-12 00:07:11,921 - __main__ - WARNING - Reconnection attempt 3/5 in 8s for rtsp://192.168.1.8:8080/h264.sdp
+2025-09-12 00:07:14,628 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-12 00:07:21,219 - __main__ - INFO - Successfully connected to RTSP stream: rtsp://192.168.1.8:8080/h264.sdp
+2025-09-12 00:07:21,220 - __main__ - WARNING - Failed to read frame from rtsp://192.168.1.8:8080/h264.sdp
+2025-09-12 00:07:21,321 - __main__ - WARNING - Failed to read frame from rtsp://192.168.1.8:8080/h264.sdp
+2025-09-12 00:07:21,422 - __main__ - WARNING - Failed to read frame from rtsp://192.168.1.8:8080/h264.sdp
+2025-09-12 00:07:21,522 - __main__ - WARNING - Failed to read frame from rtsp://192.168.1.8:8080/h264.sdp
+2025-09-12 00:07:45,122 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-12 00:08:16,385 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-12 00:08:17,146 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-12 00:08:46,971 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-12 00:09:17,734 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-12 00:09:49,985 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-12 00:10:04,616 - __main__ - INFO - Shutting down...
+2025-09-12 00:10:04,699 - __main__ - INFO - Shutdown complete
+2025-09-12 00:10:04,699 - __main__ - INFO - Camera refresh task cancelled
