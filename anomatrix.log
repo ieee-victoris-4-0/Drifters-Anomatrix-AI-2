@@ -308,3 +308,13 @@
 2025-09-12 22:55:38,343 - __main__ - INFO - Stopped sequential camera processing thread
 2025-09-12 22:55:38,440 - __main__ - INFO - Shutdown complete
 2025-09-12 22:55:38,441 - __main__ - INFO - Camera refresh task cancelled
+2025-09-13 00:43:41,571 - __main__ - INFO - Starting Anomatrix...
+2025-09-13 00:43:42,163 - __main__ - ERROR - Failed to fetch cameras: HTTP 404
+2025-09-13 00:43:42,165 - __main__ - INFO - Started sequential camera processing thread
+2025-09-13 00:43:42,165 - __main__ - INFO - API started successfully
+2025-09-13 00:43:42,595 - __main__ - ERROR - Failed to fetch cameras: HTTP 404
+2025-09-13 00:44:13,047 - __main__ - ERROR - Failed to fetch cameras: HTTP 404
+2025-09-13 00:44:37,037 - __main__ - INFO - Shutting down...
+2025-09-13 00:44:37,267 - __main__ - INFO - Stopped sequential camera processing thread
+2025-09-13 00:44:37,348 - __main__ - INFO - Shutdown complete
+2025-09-13 00:44:37,349 - __main__ - INFO - Camera refresh task cancelled

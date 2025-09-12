@@ -512,7 +512,7 @@ async def lifespan(app: FastAPI):
     logger.info("Shutdown complete")
 
 app = FastAPI(
-    title="Anomatrix Sequential Processor", 
+    title="Anomatrix", 
     version="2.1.0",
     description="Sequential Multi-Camera Anomaly Detection System",
     lifespan=lifespan
