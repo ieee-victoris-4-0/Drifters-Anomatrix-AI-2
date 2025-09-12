@@ -54,7 +54,7 @@ is_processing = False
 CONFIG = {
     'backend_url': "http://drifters.runasp.net/api/Home/rtsp",
     'camera_refresh_interval': 30,
-    'model_path': "models/best_yolov8x.pt",
+    'model_path': "mmodels/best_yolov8_improved.pt",
     'max_reconnect_attempts': 3,
     'frame_buffer_size': 1,
     'processing_interval': 3,
