@@ -8,7 +8,7 @@ import datetime
 from datetime import datetime
 import os
 
-model = YOLO("models/best_yolov8x.pt", task="detect")
+model = YOLO("models/best_yolov8_improved.pt", task="detect")
 class_names = model.names
 
 colors = {
@@ -48,15 +48,15 @@ backSub = cv2.createBackgroundSubtractorMOG2(history=500, varThreshold=16, detec
 output_folder = "outputs"
 os.makedirs(output_folder, exist_ok=True)
 
-cap = cv2.VideoCapture(0)
-# cap = cv2.VideoCapture("rtsp://192.168.1.8:8080/h264_ulaw.sdp")
+# cap = cv2.VideoCapture(0)
+cap = cv2.VideoCapture("https://www.pexels.com/download/video/855331/")
 
 frame_width = 1280
 frame_height = 720
 fps = int(cap.get(cv2.CAP_PROP_FPS))
 timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
 output_video_path = os.path.join(output_folder, f"detection_output_{timestamp}.mp4")
-fourcc = cv2.VideoWriter_fourcc(*'mp4v')
+fourcc = cv2.VideoWriter_fourcc(*'XVID')
 out = cv2.VideoWriter(output_video_path, fourcc, fps, (frame_width, frame_height))
 
 count = 0
@@ -292,7 +292,7 @@ while True:
 
         num_human = len(current_boxes)
         density_text = f"Density: {crowd_density:.2f}"
-        # human_text = f"Human: {num_human}"
+        human_text = f"Human: {num_human}"
 
         cv2.putText(
             img,
@@ -303,15 +303,15 @@ while True:
             (255, 255, 255),
             2
         )
-        # cv2.putText(
-        #     img,
-        #     human_text,
-        #     (10, 60),
-        #     cv2.FONT_HERSHEY_SIMPLEX,
-        #     0.7,
-        #     (255, 255, 255),
-        #     2
-        # )
+        cv2.putText(
+            img,
+            human_text,
+            (10, 60),
+            cv2.FONT_HERSHEY_SIMPLEX,
+            0.7,
+            (255, 255, 255),
+            2
+        )
 
         overall_status = "ABNORMAL" if abnormal_activities else "NORMAL"
         status_color = (0, 0, 255) if overall_status == "ABNORMAL" else (0, 255, 0)

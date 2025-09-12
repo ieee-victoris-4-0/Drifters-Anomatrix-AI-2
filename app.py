@@ -44,28 +44,24 @@ class DetectionResult(BaseModel):
     threshold: float
     heatmap: str
 
-class SystemStats(BaseModel):
-    active_cameras: int
-    total_detections: int
-    system_memory_mb: float
-    uptime_seconds: float
-    average_fps: float
-
-cameras_data: Dict[int, CameraInfo] = {}
-camera_processors: Dict[int, 'CameraProcessor'] = {}
+camera_queue = queue.Queue()
 detection_results: Dict[int, DetectionResult] = {}
 start_time = time.time()
+current_processing_camera = None
+processing_thread = None
+is_processing = False
 
 CONFIG = {
     'backend_url': "http://drifters.runasp.net/api/Home/rtsp",
     'camera_refresh_interval': 30,
     'model_path': "models/best_yolov8x.pt",
-    'max_reconnect_attempts': 5,
+    'max_reconnect_attempts': 3,
     'frame_buffer_size': 1,
     'processing_interval': 3,
     'detection_confidence_threshold': 0.5,
     'heatmap_decay_factor': 0.995,
-    'opencv_timeout': 10000000
+    'opencv_timeout': 10000000,
+    'processing_duration_per_camera': 30
 }
 
 ACTIVITY_THRESHOLDS = {
@@ -101,28 +97,105 @@ os.environ.update({
 model = YOLO(CONFIG['model_path'], task="detect")
 class_names = model.names
 
-class RTSPCapture:
-    def __init__(self, rtsp_url: str, max_buffer_size: int = None):
-        self.rtsp_url = rtsp_url
-        self.max_buffer_size = max_buffer_size or CONFIG['frame_buffer_size']
-        self.frame_queue = queue.Queue(maxsize=self.max_buffer_size)
+class SequentialCameraProcessor:
+    def __init__(self):
+        self.current_camera = None
         self.cap = None
-        self.thread = None
-        self.running = False
-        self.reconnect_delay = 2
-        self.max_reconnect_attempts = CONFIG['max_reconnect_attempts']
-        self.last_frame_time = 0
-        self.fps_counter = 0
-        self.fps_start_time = time.time()
+        self.backSub = None
+        self.heatmap = None
+        self.prev_boxes = []
+        self.standing_duration = {}
+        self.frame_count = 0
+        self.processing_start_time = None
+        self.abnormal_threshold = 10
+        self.proximity_threshold = 100
+        self.crowd_density_threshold = 0.3
         
-        self.consecutive_errors = 0
-        self.max_consecutive_errors = 10
-        self.error_backoff = 1
-        self.max_error_backoff = 30
+    def process_camera_queue(self):
+        global current_processing_camera, is_processing
         
-    def _create_capture(self) -> Optional[cv2.VideoCapture]:
+        while is_processing:
+            try:
+                try:
+                    camera_info = camera_queue.get(timeout=10)
+                    current_processing_camera = camera_info
+                    logger.info(f"Starting to process camera {camera_info.cam_id}")
+                except queue.Empty:
+                    logger.debug("No cameras in queue, waiting...")
+                    continue
+                
+                self._process_single_camera(camera_info)
+                
+                camera_queue.task_done()
+                current_processing_camera = None
+                
+            except Exception as e:
+                logger.error(f"Error in camera queue processing: {e}")
+                time.sleep(1)
+    
+    def _process_single_camera(self, camera_info: CameraInfo):
+        processing_duration = CONFIG['processing_duration_per_camera']
+        start_time = time.time()
+        
+        self._reset_camera_state()
+        self.processing_start_time = start_time
+        
+        self.cap = self._create_capture(camera_info.rtsp)
+        if not self.cap:
+            logger.error(f"Failed to create capture for camera {camera_info.cam_id}")
+            return
+        
+        self.backSub = cv2.createBackgroundSubtractorMOG2(
+            history=500, varThreshold=16, detectShadows=True
+        )
+        
+        logger.info(f"Processing camera {camera_info.cam_id} for {processing_duration} seconds")
+        
+        consecutive_failures = 0
+        max_consecutive_failures = 10
+        
+        while (time.time() - start_time) < processing_duration and is_processing:
+            try:
+                ret, frame = self.cap.read()
+                
+                if not ret or frame is None:
+                    consecutive_failures += 1
+                    if consecutive_failures >= max_consecutive_failures:
+                        logger.error(f"Too many consecutive failures for camera {camera_info.cam_id}")
+                        break
+                    time.sleep(0.1)
+                    continue
+                
+                consecutive_failures = 0
+                self.frame_count += 1
+                
+                if self.frame_count % CONFIG['processing_interval'] != 0:
+                    continue
+                
+                if not self._validate_frame(frame):
+                    continue
+                
+                try:
+                    frame = cv2.resize(frame, (1280, 720), interpolation=cv2.INTER_LINEAR)
+                except Exception as e:
+                    logger.error(f"Error resizing frame: {e}")
+                    continue
+                
+                self._process_frame(frame, camera_info.cam_id)
+                
+            except Exception as e:
+                logger.error(f"Error processing frame for camera {camera_info.cam_id}: {e}")
+                time.sleep(0.1)
+        
+        if self.cap:
+            self.cap.release()
+            self.cap = None
+        
+        logger.info(f"Finished processing camera {camera_info.cam_id}")
+    
+    def _create_capture(self, rtsp_url: str) -> Optional[cv2.VideoCapture]:
         try:
-            cap = cv2.VideoCapture(self.rtsp_url, cv2.CAP_FFMPEG)
+            cap = cv2.VideoCapture(rtsp_url, cv2.CAP_FFMPEG)
             
             if not cap.isOpened():
                 return None
@@ -133,263 +206,29 @@ class RTSPCapture:
             cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
             cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc('H', '2', '6', '4'))
             
-            # Test frame capture
             start_time = time.time()
             max_test_time = 5.0
             
             while time.time() - start_time < max_test_time:
                 ret, frame = cap.read()
                 if ret and frame is not None and frame.size > 0:
-                    logger.info(f"Successfully connected to RTSP stream: {self.rtsp_url}")
+                    logger.info(f"Successfully connected to RTSP stream: {rtsp_url}")
                     return cap
                 time.sleep(0.1)
             
             cap.release()
-            logger.warning(f"Test frame capture failed for {self.rtsp_url}")
+            logger.warning(f"Test frame capture failed for {rtsp_url}")
             return None
             
         except Exception as e:
-            logger.error(f"Error creating capture for {self.rtsp_url}: {e}")
-            return None
-        
-    def start(self) -> bool:
-        if self.running:
-            return True
-            
-        self.running = True
-        self.thread = threading.Thread(target=self._capture_frames, daemon=True)
-        self.thread.start()
-        
-        # Wait for connection with timeout
-        timeout = 10
-        start_time = time.time()
-        
-        while time.time() - start_time < timeout:
-            if not self.frame_queue.empty() or (self.cap and self.cap.isOpened()):
-                return True
-            time.sleep(0.5)
-        
-        logger.error(f"Failed to establish connection within {timeout} seconds for {self.rtsp_url}")
-        return False
-        
-    def _capture_frames(self):
-        reconnect_count = 0
-        
-        while self.running:
-            try:
-                if self.cap is None or not self.cap.isOpened():
-                    self.cap = self._create_capture()
-                    
-                    if self.cap is None:
-                        reconnect_count += 1
-                        if reconnect_count >= self.max_reconnect_attempts:
-                            logger.error(f"Max reconnection attempts reached for {self.rtsp_url}")
-                            break
-                        
-                        sleep_time = min(self.reconnect_delay * (2 ** (reconnect_count - 1)), 30)
-                        logger.warning(f"Reconnection attempt {reconnect_count}/{self.max_reconnect_attempts} in {sleep_time}s for {self.rtsp_url}")
-                        time.sleep(sleep_time)
-                        continue
-                    else:
-                        reconnect_count = 0
-                        self.consecutive_errors = 0
-                        self.error_backoff = 1
-                
-                ret, frame = self.cap.read()
-                
-                if ret and frame is not None and frame.size > 0:
-                    if self._is_frame_valid(frame):
-                        current_time = time.time()
-                        self.last_frame_time = current_time
-                        self.fps_counter += 1
-                        
-                        # remove old frames
-                        while not self.frame_queue.empty():
-                            try:
-                                self.frame_queue.get_nowait()
-                            except queue.Empty:
-                                break
-                        
-                        try:
-                            self.frame_queue.put(frame, timeout=0.1)
-                            self.consecutive_errors = 0
-                            self.error_backoff = 1
-                        except queue.Full:
-                            pass
-                    else:
-                        logger.warning(f"Invalid frame detected from {self.rtsp_url}")
-                        self._handle_frame_error()
-                else:
-                    logger.warning(f"Failed to read frame from {self.rtsp_url}")
-                    self._handle_frame_error()
-                    
-            except Exception as e:
-                logger.error(f"Error in capture thread for {self.rtsp_url}: {e}")
-                self._handle_frame_error()
-                
-        if self.cap:
-            self.cap.release()
-            self.cap = None
-    
-    def _is_frame_valid(self, frame) -> bool:
-        if frame is None or frame.size == 0:
-            return False
-        
-        height, width = frame.shape[:2]
-        if height < 100 or width < 100 or height > 4000 or width > 4000:
-            return False
-        
-        mean_val = np.mean(frame)
-        if mean_val < 5 or mean_val > 250:
-            return False
-        
-        return True
-    
-    def _handle_frame_error(self):
-        self.consecutive_errors += 1
-
-        if self.consecutive_errors >= self.max_consecutive_errors:
-            logger.error(f"Too many consecutive errors for {self.rtsp_url}, resetting connection")
-            if self.cap:
-                self.cap.release()
-                self.cap = None
-            self.consecutive_errors = 0
-            time.sleep(self.error_backoff)
-            self.error_backoff = min(self.error_backoff * 2, self.max_error_backoff)
-        else:
-            time.sleep(0.1)
-            
-    def get_frame(self, timeout: float = 2.0):
-        try:
-            return self.frame_queue.get(timeout=timeout)
-        except queue.Empty:
-            logger.debug(f"Frame queue empty for {self.rtsp_url}")
+            logger.error(f"Error creating capture for {rtsp_url}: {e}")
             return None
     
-    def get_fps(self) -> float:
-        current_time = time.time()
-        elapsed = current_time - self.fps_start_time
-        if elapsed >= 1.0:
-            fps = self.fps_counter / elapsed
-            self.fps_counter = 0
-            self.fps_start_time = current_time
-            return fps
-        return 0.0
-    
-    def is_healthy(self) -> bool:
-        current_time = time.time()
-        return (current_time - self.last_frame_time) < 10.0
-            
-    def stop(self):
-        self.running = False
-        if self.thread and self.thread.is_alive():
-            self.thread.join(timeout=5)
-        if self.cap:
-            self.cap.release()
-            self.cap = None
-        
-        while not self.frame_queue.empty():
-            try:
-                self.frame_queue.get_nowait()
-            except queue.Empty:
-                break
-
-class CameraProcessor:
-    def __init__(self, camera_info: CameraInfo):
-        self.camera_info = camera_info
-        self.rtsp_capture = RTSPCapture(camera_info.rtsp)
-        self.backSub = cv2.createBackgroundSubtractorMOG2(
-            history=500, 
-            varThreshold=16, 
-            detectShadows=True
-        )
+    def _reset_camera_state(self):
         self.heatmap = None
         self.prev_boxes = []
         self.standing_duration = {}
-        self.running = False
-        self.thread = None
-        
         self.frame_count = 0
-        self.processing_start_time = time.time()
-        self.last_detection_time = time.time()
-        
-        self.abnormal_threshold = 10 
-        self.proximity_threshold = 100
-        self.crowd_density_threshold = 0.3
-        
-        self._cleanup_timer = 0
-        
-    def start(self) -> bool:
-        if not self.rtsp_capture.start():
-            logger.error(f"Failed to start RTSP capture for camera {self.camera_info.cam_id}")
-            return False
-            
-        self.running = True
-        self.thread = threading.Thread(target=self._process_frames, daemon=True)
-        self.thread.start()
-        logger.info(f"Started processing camera {self.camera_info.cam_id}")
-        return True
-        
-    def stop(self):
-        self.running = False
-        self.rtsp_capture.stop()
-        if self.thread and self.thread.is_alive():
-            self.thread.join(timeout=3)
-        
-        self.heatmap = None
-        self.prev_boxes.clear()
-        self.standing_duration.clear()
-        
-        logger.info(f"Stopped processing camera {self.camera_info.cam_id}")
-        
-    def get_processing_fps(self) -> float:
-        elapsed = time.time() - self.processing_start_time
-        return self.frame_count / elapsed if elapsed > 0 else 0.0
-        
-    def _process_frames(self):
-        consecutive_failures = 0
-        max_consecutive_failures = 20
-        
-        while self.running:
-            try:
-                frame = self.rtsp_capture.get_frame(timeout=5.0)
-                
-                if frame is None:
-                    consecutive_failures += 1
-                    if consecutive_failures >= max_consecutive_failures:
-                        logger.error(f"Too many consecutive frame failures for camera {self.camera_info.cam_id}, attempting restart")
-                        self._restart_capture()
-                        consecutive_failures = 0
-                    time.sleep(0.5)
-                    continue
-                    
-                consecutive_failures = 0
-                self.frame_count += 1
-                
-                if not self.rtsp_capture.is_healthy():
-                    logger.warning(f"Camera {self.camera_info.cam_id} is not healthy, skipping processing")
-                    time.sleep(1)
-                    continue
-                
-                if self.frame_count % CONFIG['processing_interval'] != 0:
-                    continue
-                
-                if not self._validate_frame(frame):
-                    logger.warning(f"Invalid frame from camera {self.camera_info.cam_id}")
-                    continue
-                
-                try:
-                    frame = cv2.resize(frame, (1280, 720), interpolation=cv2.INTER_LINEAR)
-                except Exception as e:
-                    logger.error(f"Error resizing frame for camera {self.camera_info.cam_id}: {e}")
-                    continue
-                
-                self._process_single_frame(frame)
-                
-            except Exception as e:
-                logger.error(f"Error processing frame for camera {self.camera_info.cam_id}: {e}")
-                consecutive_failures += 1
-                time.sleep(1)
     
     def _validate_frame(self, frame) -> bool:
         if frame is None or frame.size == 0:
@@ -413,24 +252,7 @@ class CameraProcessor:
         except Exception:
             return False
     
-    def _restart_capture(self):
-        logger.info(f"Restarting capture for camera {self.camera_info.cam_id}")
-        
-        try:
-            self.rtsp_capture.stop()
-            time.sleep(2)
-            
-            self.rtsp_capture = RTSPCapture(self.camera_info.rtsp)
-            success = self.rtsp_capture.start()
-            
-            if success:
-                logger.info(f"Successfully restarted capture for camera {self.camera_info.cam_id}")
-            else:
-                logger.error(f"Failed to restart capture for camera {self.camera_info.cam_id}")
-        except Exception as e:
-            logger.error(f"Error restarting capture for camera {self.camera_info.cam_id}: {e}")
-    
-    def _process_single_frame(self, frame):
+    def _process_frame(self, frame, camera_id: int):
         try:
             is_crowded, fg_mask, crowd_density = self._analyze_crowd_behavior(frame)
             self.heatmap = self._update_heatmap_with_decay(self.heatmap, fg_mask)
@@ -438,7 +260,7 @@ class CameraProcessor:
             try:
                 results = model(frame, verbose=False, conf=CONFIG['detection_confidence_threshold'])
             except Exception as e:
-                logger.error(f"YOLO detection failed for camera {self.camera_info.cam_id}: {e}")
+                logger.error(f"YOLO detection failed for camera {camera_id}: {e}")
                 return
             
             current_boxes = []
@@ -484,6 +306,7 @@ class CameraProcessor:
                         
                         if is_abnormal:
                             abnormal_activities.append(class_label)
+                            
                     except Exception as e:
                         logger.error(f"Error processing detection box: {e}")
                         continue
@@ -498,8 +321,8 @@ class CameraProcessor:
                 )
                 threshold = ACTIVITY_THRESHOLDS.get(primary_activity, {}).get("threshold", 0.3)
                 
-                detection_results[self.camera_info.cam_id] = DetectionResult(
-                    camera_id=self.camera_info.cam_id,
+                detection_results[camera_id] = DetectionResult(
+                    camera_id=camera_id,
                     status=status,
                     crowd_density=round(crowd_density, 3),
                     activity_type=primary_activity,
@@ -507,17 +330,11 @@ class CameraProcessor:
                     heatmap=heatmap_b64
                 )
                 
-                self.last_detection_time = current_time
-                
-                self._cleanup_timer += 1
-                if self._cleanup_timer % 100 == 0:
-                    self._cleanup_old_tracking_data(current_time)
-                    
             except Exception as e:
-                logger.error(f"Error generating detection results for camera {self.camera_info.cam_id}: {e}")
+                logger.error(f"Error generating detection results for camera {camera_id}: {e}")
                 
         except Exception as e:
-            logger.error(f"Error in _process_single_frame for camera {self.camera_info.cam_id}: {e}")
+            logger.error(f"Error in _process_frame for camera {camera_id}: {e}")
     
     def _analyze_crowd_behavior(self, frame):
         fg_mask = self.backSub.apply(frame)
@@ -557,7 +374,7 @@ class CameraProcessor:
             heatmap_b64 = base64.b64encode(buffer).decode('utf-8')
             return heatmap_b64
         except Exception as e:
-            logger.error(f"Error generating heatmap base64 for camera {self.camera_info.cam_id}: {e}")
+            logger.error(f"Error generating heatmap base64: {e}")
             return ""
 
     def _detect_sudden_movement(self, prev_boxes, current_boxes) -> bool:
@@ -599,67 +416,11 @@ class CameraProcessor:
         threshold = activity_config["threshold"]
         return crowd_density > threshold
 
-    def _cleanup_old_tracking_data(self, current_time: float):
-        cutoff_time = current_time - 30
-        self.standing_duration = {
-            k: v for k, v in self.standing_duration.items() 
-            if v > cutoff_time
-        }
-    
-    def get_health_status(self) -> dict:
-        return {
-            "camera_id": self.camera_info.cam_id,
-            "rtsp_url": self.camera_info.rtsp,
-            "is_running": self.running,
-            "rtsp_healthy": self.rtsp_capture.is_healthy() if self.rtsp_capture else False,
-            "frame_count": self.frame_count,
-            "last_detection": self.last_detection_time,
-            "processing_fps": self.get_processing_fps(),
-            "rtsp_fps": self.rtsp_capture.get_fps() if self.rtsp_capture else 0,
-            "standing_objects": len(self.standing_duration)
-        }
-
-@asynccontextmanager
-async def lifespan(app: FastAPI):
-    logger.info("Starting Anomatrix API...")
-    
-    cameras = await fetch_cameras_from_backend()
-    if cameras:
-        update_cameras(cameras)
-    
-    refresh_task = asyncio.create_task(camera_refresh_task())
-    
-    logger.info("API started successfully")
-    
-    yield
-    
-    logger.info("Shutting down...")
-    refresh_task.cancel()
-    
-    for processor in camera_processors.values():
-        processor.stop()
-    
-    gc.collect()
-    logger.info("Shutdown complete")
-
-app = FastAPI(
-    title="Anomatrix Enhanced", 
-    version="2.1.0",
-    description="Enhanced Multi-Camera Anomaly Detection System",
-    lifespan=lifespan
-)
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+processor = SequentialCameraProcessor()
 
 async def fetch_cameras_from_backend() -> List[CameraInfo]:
     try:
-        timeout = aiohttp.ClientTimeout(total=15)
+        timeout = aiohttp.ClientTimeout(total=30)
         async with aiohttp.ClientSession(timeout=timeout) as session:
             async with session.get(CONFIG['backend_url']) as response:
                 if response.status == 200:
@@ -683,48 +444,23 @@ async def fetch_cameras_from_backend() -> List[CameraInfo]:
         logger.error(f"Error fetching cameras from backend: {e}")
         return []
 
-def update_cameras(new_cameras: List[CameraInfo]):
-    global cameras_data, camera_processors
+def populate_camera_queue(cameras: List[CameraInfo]):
+    while not camera_queue.empty():
+        try:
+            camera_queue.get_nowait()
+        except queue.Empty:
+            break
     
-    new_camera_ids = {cam.cam_id for cam in new_cameras}
-    current_camera_ids = set(cameras_data.keys())
-    
-    removed_cameras = current_camera_ids - new_camera_ids
-    for cam_id in removed_cameras:
-        if cam_id in camera_processors:
-            camera_processors[cam_id].stop()
-            del camera_processors[cam_id]
-        cameras_data.pop(cam_id, None)
-        detection_results.pop(cam_id, None)
-        logger.info(f"Removed camera {cam_id}")
-    
-    for camera in new_cameras:
-        if camera.cam_id not in current_camera_ids:
-            cameras_data[camera.cam_id] = camera
-            processor = CameraProcessor(camera)
-            if processor.start():
-                camera_processors[camera.cam_id] = processor
-                logger.info(f"Added camera {camera.cam_id}")
-            else:
-                logger.error(f"Failed to start camera {camera.cam_id}")
-        else:
-            if cameras_data[camera.cam_id].rtsp != camera.rtsp:
-                if camera.cam_id in camera_processors:
-                    camera_processors[camera.cam_id].stop()
-                    del camera_processors[camera.cam_id]
-                
-                cameras_data[camera.cam_id] = camera
-                processor = CameraProcessor(camera)
-                if processor.start():
-                    camera_processors[camera.cam_id] = processor
-                    logger.info(f"Updated camera {camera.cam_id} with new RTSP URL")
+    for camera in cameras:
+        camera_queue.put(camera)
+        logger.info(f"Added camera {camera.cam_id} to processing queue")
 
 async def camera_refresh_task():
     while True:
         try:
-            new_cameras = await fetch_cameras_from_backend()
-            if new_cameras:
-                update_cameras(new_cameras)
+            cameras = await fetch_cameras_from_backend()
+            if cameras:
+                populate_camera_queue(cameras)
             await asyncio.sleep(CONFIG['camera_refresh_interval'])
         except asyncio.CancelledError:
             logger.info("Camera refresh task cancelled")
@@ -733,40 +469,77 @@ async def camera_refresh_task():
             logger.error(f"Error in camera refresh task: {e}")
             await asyncio.sleep(CONFIG['camera_refresh_interval'])
 
+def start_processing_thread():
+    global processing_thread, is_processing
+    
+    is_processing = True
+    processing_thread = threading.Thread(target=processor.process_camera_queue, daemon=True)
+    processing_thread.start()
+    logger.info("Started sequential camera processing thread")
+
+def stop_processing_thread():
+    global processing_thread, is_processing
+    
+    is_processing = False
+    if processing_thread and processing_thread.is_alive():
+        processing_thread.join(timeout=5)
+    logger.info("Stopped sequential camera processing thread")
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    logger.info("Starting...")
+    
+    cameras = await fetch_cameras_from_backend()
+    if cameras:
+        populate_camera_queue(cameras)
+    
+    start_processing_thread()
+    
+    refresh_task = asyncio.create_task(camera_refresh_task())
+    
+    logger.info("started successfully")
+    
+    yield
+    
+    logger.info("Shutting down...")
+    refresh_task.cancel()
+    stop_processing_thread()
+    
+    gc.collect()
+    logger.info("Shutdown complete")
+
+app = FastAPI(
+    title="Anomatrix", 
+    version="2.1.1",
+    description="Sequential Multi-Camera Anomaly Detection System",
+    lifespan=lifespan
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 @app.get("/")
 async def root():
     return {
         "message": "Anomatrix", 
-        "version": "2.1.0",
-        "description": "Multi-Camera Anomaly Detection System"
+        "version": "2.1.1",
+        "description": "Sequential Multi-Camera Anomaly Detection System"
     }
 
-@app.get("/health")
-async def health_check():
-    import psutil
-    process = psutil.Process()
-    memory_mb = process.memory_info().rss / 1024 / 1024
-    uptime = time.time() - start_time
-    
-    fps_values = []
-    for processor in camera_processors.values():
-        fps = processor.get_processing_fps()
-        if fps > 0:
-            fps_values.append(fps)
-    
-    avg_fps = sum(fps_values) / len(fps_values) if fps_values else 0.0
-    
-    return SystemStats(
-        active_cameras=len(camera_processors),
-        total_detections=len(detection_results),
-        system_memory_mb=round(memory_mb, 2),
-        uptime_seconds=round(uptime, 2),
-        average_fps=round(avg_fps, 2)
-    )
-
-@app.get("/cameras")
-async def get_cameras():
-    return list(cameras_data.values())
+@app.get("/status")
+async def get_status():
+    return {
+        "queue_size": camera_queue.qsize(),
+        "currently_processing": current_processing_camera.cam_id if current_processing_camera else None,
+        "is_processing": is_processing,
+        "total_detections": len(detection_results),
+        "uptime_seconds": round(time.time() - start_time, 2)
+    }
 
 @app.get("/results", response_model=List[DetectionResult])
 async def get_all_detections():
@@ -786,11 +559,12 @@ async def refresh_cameras_manually():
     try:
         cameras = await fetch_cameras_from_backend()
         if cameras:
-            update_cameras(cameras)
+            populate_camera_queue(cameras)
             return {
                 "status": "success",
                 "message": "Cameras refreshed successfully", 
-                "camera_count": len(cameras)
+                "camera_count": len(cameras),
+                "queue_size": camera_queue.qsize()
             }
         else:
             return {
@@ -801,60 +575,6 @@ async def refresh_cameras_manually():
     except Exception as e:
         logger.error(f"Error in manual camera refresh: {e}")
         raise HTTPException(status_code=500, detail="Failed to refresh cameras")
-
-@app.get("/stats/{camera_id}")
-async def get_camera_stats(camera_id: int):
-    if camera_id not in camera_processors:
-        raise HTTPException(status_code=404, detail="Camera not found")
-    
-    processor = camera_processors[camera_id]
-    
-    return {
-        "camera_id": camera_id,
-        "processing_fps": round(processor.get_processing_fps(), 2),
-        "frame_count": processor.frame_count,
-        "rtsp_fps": round(processor.rtsp_capture.get_fps(), 2),
-        "last_detection": processor.last_detection_time,
-        "standing_objects": len(processor.standing_duration)
-    }
-
-@app.get("/camera-health/{camera_id}")
-async def get_camera_health(camera_id: int):
-    if camera_id not in camera_processors:
-        raise HTTPException(status_code=404, detail="Camera not found")
-    
-    return camera_processors[camera_id].get_health_status()
-
-@app.get("/camera-health")
-async def get_all_cameras_health():
-    health_status = {}
-    for camera_id, processor in camera_processors.items():
-        health_status[camera_id] = processor.get_health_status()
-    return health_status
-
-@app.get("/config")
-async def get_configuration():
-    return {
-        "config": CONFIG,
-        "activity_thresholds": ACTIVITY_THRESHOLDS,
-        "model_classes": len(class_names) if class_names else 0
-    }
-
-@app.post("/restart-camera/{camera_id}")
-async def restart_camera(camera_id: int):
-    if camera_id not in camera_processors:
-        raise HTTPException(status_code=404, detail="Camera not found")
-    
-    try:
-        processor = camera_processors[camera_id]
-        processor._restart_capture()
-        return {
-            "status": "success",
-            "message": f"Camera {camera_id} restart initiated"
-        }
-    except Exception as e:
-        logger.error(f"Error restarting camera {camera_id}: {e}")
-        raise HTTPException(status_code=500, detail=f"Failed to restart camera {camera_id}")
 
 if __name__ == "__main__":
     import uvicorn

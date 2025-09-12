@@ -11,7 +11,7 @@ import queue
 
 os.environ['OPENCV_FFMPEG_CAPTURE_OPTIONS'] = 'rtsp_transport;tcp|rtsp_flags;prefer_tcp|stimeout;5000000'
 
-model = YOLO("models/best_yolov8x.pt", task="detect")
+model = YOLO("models\best_yolov8_improved.pt", task="detect")
 class_names = model.names
 
 colors = {
