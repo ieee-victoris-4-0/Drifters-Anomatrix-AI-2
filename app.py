@@ -29,12 +29,6 @@ logger = logging.getLogger(__name__)
 class CameraInfo(BaseModel):
     cam_id: int
     rtsp: str
-    
-    @validator('rtsp')
-    def validate_rtsp_url(cls, v):
-        if not v or not (v.startswith('rtsp://') or v.startswith('rtmp://')):
-            raise ValueError('Invalid RTSP/RTMP URL format')
-        return v
 
 class DetectionResult(BaseModel):
     camera_id: int

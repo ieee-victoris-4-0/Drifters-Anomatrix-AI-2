@@ -318,3 +318,83 @@
 2025-09-13 00:44:37,267 - __main__ - INFO - Stopped sequential camera processing thread
 2025-09-13 00:44:37,348 - __main__ - INFO - Shutdown complete
 2025-09-13 00:44:37,349 - __main__ - INFO - Camera refresh task cancelled
+2025-09-13 00:44:54,791 - __main__ - INFO - Starting Anomatrix...
+2025-09-13 00:44:55,416 - __main__ - ERROR - Failed to fetch cameras: HTTP 404
+2025-09-13 00:44:55,417 - __main__ - INFO - Started sequential camera processing thread
+2025-09-13 00:44:55,418 - __main__ - INFO - API started successfully
+2025-09-13 00:44:55,864 - __main__ - ERROR - Failed to fetch cameras: HTTP 404
+2025-09-13 00:45:27,134 - __main__ - ERROR - Failed to fetch cameras: HTTP 404
+2025-09-13 00:45:57,585 - __main__ - ERROR - Failed to fetch cameras: HTTP 404
+2025-09-13 00:46:28,056 - __main__ - ERROR - Failed to fetch cameras: HTTP 404
+2025-09-13 00:46:58,586 - __main__ - ERROR - Failed to fetch cameras: HTTP 404
+2025-09-13 00:47:29,149 - __main__ - ERROR - Failed to fetch cameras: HTTP 404
+2025-09-13 00:47:59,654 - __main__ - ERROR - Failed to fetch cameras: HTTP 404
+2025-09-13 00:48:30,119 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-13 00:48:30,129 - __main__ - WARNING - Invalid camera data: {'id': 1, 'url': 'https://www.pexels.com/download/video/6200832/'}, error: 1 validation error for CameraInfo
+rtsp
+  Value error, Invalid RTSP/RTMP URL format [type=value_error, input_value='https://www.pexels.com/download/video/6200832/', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.5/v/value_error
+2025-09-13 00:48:46,796 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-13 00:48:46,796 - __main__ - WARNING - Invalid camera data: {'id': 1, 'url': 'https://www.pexels.com/download/video/6200832/'}, error: 1 validation error for CameraInfo
+rtsp
+  Value error, Invalid RTSP/RTMP URL format [type=value_error, input_value='https://www.pexels.com/download/video/6200832/', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.5/v/value_error
+2025-09-13 00:49:00,777 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-13 00:49:00,778 - __main__ - WARNING - Invalid camera data: {'id': 1, 'url': 'https://www.pexels.com/download/video/6200832/'}, error: 1 validation error for CameraInfo
+rtsp
+  Value error, Invalid RTSP/RTMP URL format [type=value_error, input_value='https://www.pexels.com/download/video/6200832/', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.5/v/value_error
+2025-09-13 00:49:34,429 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-13 00:49:34,429 - __main__ - WARNING - Invalid camera data: {'id': 1, 'url': 'https://www.pexels.com/download/video/6200832/'}, error: 1 validation error for CameraInfo
+rtsp
+  Value error, Invalid RTSP/RTMP URL format [type=value_error, input_value='https://www.pexels.com/download/video/6200832/', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.5/v/value_error
+2025-09-13 00:50:04,866 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-13 00:50:04,866 - __main__ - WARNING - Invalid camera data: {'id': 1, 'url': 'https://www.pexels.com/download/video/6200832/'}, error: 1 validation error for CameraInfo
+rtsp
+  Value error, Invalid RTSP/RTMP URL format [type=value_error, input_value='https://www.pexels.com/download/video/6200832/', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.5/v/value_error
+2025-09-13 00:50:05,269 - __main__ - INFO - Shutting down...
+2025-09-13 00:50:05,861 - __main__ - INFO - Stopped sequential camera processing thread
+2025-09-13 00:50:05,942 - __main__ - INFO - Shutdown complete
+2025-09-13 00:50:05,943 - __main__ - INFO - Camera refresh task cancelled
+2025-09-13 00:50:14,617 - __main__ - INFO - Starting Anomatrix...
+2025-09-13 00:50:15,894 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-13 00:50:15,894 - __main__ - INFO - Added camera 1 to processing queue
+2025-09-13 00:50:15,895 - __main__ - INFO - Starting to process camera 1
+2025-09-13 00:50:15,895 - __main__ - INFO - Started sequential camera processing thread
+2025-09-13 00:50:15,899 - __main__ - INFO - API started successfully
+2025-09-13 00:50:16,457 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-13 00:50:16,458 - __main__ - INFO - Added camera 1 to processing queue
+2025-09-13 00:50:16,573 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-13 00:50:16,573 - __main__ - INFO - Added camera 1 to processing queue
+2025-09-13 00:50:23,439 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/6200832/
+2025-09-13 00:50:23,443 - __main__ - INFO - Processing camera 1 for 30 seconds
+2025-09-13 00:50:46,258 - __main__ - INFO - Finished processing camera 1
+2025-09-13 00:50:46,258 - __main__ - INFO - Starting to process camera 1
+2025-09-13 00:50:48,048 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-13 00:50:48,048 - __main__ - INFO - Added camera 1 to processing queue
+2025-09-13 00:50:58,865 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-13 00:50:58,867 - __main__ - INFO - Added camera 1 to processing queue
+2025-09-13 00:51:03,354 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/6200832/
+2025-09-13 00:51:03,373 - __main__ - INFO - Processing camera 1 for 30 seconds
+2025-09-13 00:51:12,940 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-13 00:51:12,941 - __main__ - INFO - Added camera 1 to processing queue
+2025-09-13 00:51:18,403 - __main__ - INFO - Finished processing camera 1
+2025-09-13 00:51:18,403 - __main__ - INFO - Starting to process camera 1
+2025-09-13 00:51:19,886 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-13 00:51:19,887 - __main__ - INFO - Added camera 1 to processing queue
+2025-09-13 00:51:30,478 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/6200832/
+2025-09-13 00:51:30,482 - __main__ - INFO - Processing camera 1 for 30 seconds
+2025-09-13 00:51:48,463 - __main__ - INFO - Finished processing camera 1
+2025-09-13 00:51:48,464 - __main__ - INFO - Starting to process camera 1
+2025-09-13 00:51:50,825 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-13 00:51:50,827 - __main__ - INFO - Added camera 1 to processing queue
+2025-09-13 00:52:07,806 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/6200832/
+2025-09-13 00:52:07,810 - __main__ - INFO - Processing camera 1 for 30 seconds
+2025-09-13 00:52:18,933 - __main__ - INFO - Finished processing camera 1
+2025-09-13 00:52:18,934 - __main__ - INFO - Starting to process camera 1
+2025-09-13 00:52:24,360 - __main__ - INFO - Shutting down...
+2025-09-13 00:52:29,368 - __main__ - INFO - Stopped sequential camera processing thread
+2025-09-13 00:52:29,481 - __main__ - INFO - Shutdown complete
+2025-09-13 00:52:29,482 - __main__ - INFO - Camera refresh task cancelled
