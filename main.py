@@ -34,13 +34,13 @@ crowd_density_threshold = 0.3
 activity_thresholds = {
     "Creeping": 0.25,
     "crawling": 0.2,
-    "crawling_with_weapon": 0.15,
+    "crawling_with_weapon": 0.01,
     "crouching": 0.1,
-    "crouching_with_weapon": 0.2,
+    "crouching_with_weapon": 0.01,
     "cycling": 0.05,
     "motor_bike": 0.3,
     "walking": 0.05,
-    "walking_with_weapon": 0.2
+    "walking_with_weapon": 0.01
 }
 
 backSub = cv2.createBackgroundSubtractorMOG2(history=500, varThreshold=16, detectShadows=True)
@@ -49,7 +49,7 @@ output_folder = "outputs"
 os.makedirs(output_folder, exist_ok=True)
 
 # cap = cv2.VideoCapture(0)
-cap = cv2.VideoCapture("https://www.pexels.com/download/video/855331/")
+cap = cv2.VideoCapture("https://www.pexels.com/download/video/6200832/")
 
 frame_width = 1280
 frame_height = 720
@@ -107,7 +107,7 @@ def analyze_crowd_behavior(frame):
 
 def is_activity_abnormal(activity, crowd_density_c, sudden_movement_s):
 
-    always_abnormal_activity = {"fighting", "robbery", "armed", "lying_down"}
+    always_abnormal_activity = {"crouching_with_weapon", "crawling_with_weapon", "walking_with_weapon", "Creeping"}
     if activity in always_abnormal_activity:
         return True
 
@@ -315,7 +315,7 @@ while True:
 
         overall_status = "ABNORMAL" if abnormal_activities else "NORMAL"
         status_color = (0, 0, 255) if overall_status == "ABNORMAL" else (0, 255, 0)
-        cv2.putText(img, overall_status, (10, 60), cv2.FONT_HERSHEY_SIMPLEX, 0.7, status_color, 2)
+        cv2.putText(img, overall_status, (10, 90), cv2.FONT_HERSHEY_SIMPLEX, 0.7, status_color, 2)
 
         out.write(img)
         cv2.imshow("Detection", img)

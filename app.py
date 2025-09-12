@@ -403,7 +403,7 @@ class SequentialCameraProcessor:
         if confidence < activity_config["confidence"]:
             return False
 
-        always_abnormal = {"fighting", "crawling_with_weapon", "crouching_with_weapon", "walking_with_weapon"}
+        always_abnormal = {"crouching_with_weapon", "crawling_with_weapon", "walking_with_weapon", "Creeping"}
         if activity in always_abnormal:
             return True
 
