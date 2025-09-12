@@ -54,7 +54,7 @@ is_processing = False
 CONFIG = {
     'backend_url': "http://drifters.runasp.net/api/Home/rtsp",
     'camera_refresh_interval': 30,
-    'model_path': "mmodels/best_yolov8_improved.pt",
+    'model_path': "models/best_yolov8x.pt",
     'max_reconnect_attempts': 3,
     'frame_buffer_size': 1,
     'processing_interval': 3,
@@ -117,7 +117,7 @@ class SequentialCameraProcessor:
         while is_processing:
             try:
                 try:
-                    camera_info = camera_queue.get(timeout=10)
+                    camera_info = camera_queue.get(timeout=5)
                     current_processing_camera = camera_info
                     logger.info(f"Starting to process camera {camera_info.cam_id}")
                 except queue.Empty:
@@ -288,6 +288,7 @@ class SequentialCameraProcessor:
                         box_center = ((x1 + x2) // 2, (y1 + y2) // 2)
                         box_id = f"{box_center[0]}_{box_center[1]}"
                         
+                        # Track standing duration
                         activity_duration = 0
                         if class_label == 'standing':
                             if box_id not in self.standing_duration:
@@ -299,6 +300,7 @@ class SequentialCameraProcessor:
                         current_boxes.append((x1, y1, x2, y2, class_label, confidence))
                         detected_activities.append(class_label)
                         
+                        # Check for abnormal activity
                         sudden_movement = self._detect_sudden_movement(self.prev_boxes, current_boxes)
                         is_abnormal = self._is_activity_abnormal(
                             class_label, crowd_density, sudden_movement, activity_duration, confidence
@@ -313,6 +315,7 @@ class SequentialCameraProcessor:
             
             self.prev_boxes = current_boxes.copy()
             
+            # Generate results
             try:
                 heatmap_b64 = self._generate_heatmap_base64()
                 status = "abnormal" if abnormal_activities else "normal"
@@ -403,7 +406,7 @@ class SequentialCameraProcessor:
         if confidence < activity_config["confidence"]:
             return False
 
-        always_abnormal = {"crouching_with_weapon", "crawling_with_weapon", "walking_with_weapon", "Creeping"}
+        always_abnormal = {"fighting", "crawling_with_weapon", "crouching_with_weapon", "walking_with_weapon"}
         if activity in always_abnormal:
             return True
 
@@ -420,7 +423,7 @@ processor = SequentialCameraProcessor()
 
 async def fetch_cameras_from_backend() -> List[CameraInfo]:
     try:
-        timeout = aiohttp.ClientTimeout(total=30)
+        timeout = aiohttp.ClientTimeout(total=15)
         async with aiohttp.ClientSession(timeout=timeout) as session:
             async with session.get(CONFIG['backend_url']) as response:
                 if response.status == 200:
@@ -487,7 +490,7 @@ def stop_processing_thread():
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    logger.info("Starting...")
+    logger.info("Starting Anomatrix...")
     
     cameras = await fetch_cameras_from_backend()
     if cameras:
@@ -497,7 +500,7 @@ async def lifespan(app: FastAPI):
     
     refresh_task = asyncio.create_task(camera_refresh_task())
     
-    logger.info("started successfully")
+    logger.info("API started successfully")
     
     yield
     
@@ -509,8 +512,8 @@ async def lifespan(app: FastAPI):
     logger.info("Shutdown complete")
 
 app = FastAPI(
-    title="Anomatrix", 
-    version="2.1.1",
+    title="Anomatrix Sequential Processor", 
+    version="2.1.0",
     description="Sequential Multi-Camera Anomaly Detection System",
     lifespan=lifespan
 )
@@ -526,13 +529,14 @@ app.add_middleware(
 @app.get("/")
 async def root():
     return {
-        "message": "Anomatrix", 
-        "version": "2.1.1",
+        "message": "Anomatrix Sequential Processor", 
+        "version": "2.1.0",
         "description": "Sequential Multi-Camera Anomaly Detection System"
     }
 
 @app.get("/status")
 async def get_status():
+    """Get current processing status"""
     return {
         "queue_size": camera_queue.qsize(),
         "currently_processing": current_processing_camera.cam_id if current_processing_camera else None,
