@@ -54,7 +54,7 @@ Pydantic – Data validation & structured response models
 ⚙️ Configuration
 
 All main settings are defined in CONFIG:
-
+```
 CONFIG = {
     'backend_url': "http://drifters.runasp.net/api/Home/rtsp",
     'camera_refresh_interval': 30,
@@ -68,7 +68,7 @@ CONFIG = {
     'processing_duration_per_camera': 30,
     'max_concurrent_cameras': 5,
     'camera_restart_delay': 5
-}
+}```
 
 🎯 backend_url – API to fetch cameras (must return {id, url} objects).
 
@@ -88,27 +88,27 @@ CONFIG = {
 
 Root
 
-GET /
+```GET /```
 Returns system information.
 
 Status
 
-GET /status
+```GET /status```
 Returns active cameras, processors, uptime, and detection counts.
 
 All Detection Results
 
-GET /results
+```GET /results```
 Returns detection results for all cameras.
 
 Single Camera Result
 
-GET /results/{camera_id}
+```GET /results/{camera_id}```
 Returns detection results for a specific camera.
 
 Refresh Cameras Manually
 
-POST /refresh-cameras
+```POST /refresh-cameras```
 Forces camera refresh from backend API.
 
 
@@ -118,14 +118,14 @@ Forces camera refresh from backend API.
 
 Each detection result looks like this:
 
-{
+```{
   "camera_id": 1,
   "status": "abnormal",
   "crowd_density": 0.42,
   "activity_type": "fighting",
   "threshold": 0.1,
   "heatmap": "base64_encoded_string"
-}
+}```
 
 
 ---
@@ -133,33 +133,33 @@ Each detection result looks like this:
 🔧 Installation & Setup
 
 1. Clone the repository
-
+```
 git clone https://github.com/your-username/anomatrix.git
 cd anomatrix
-
+```
 
 2. Create & activate virtual environment
-
+```
 python -m venv venv
 source venv/bin/activate   # Linux/Mac
 venv\Scripts\activate      # Windows
-
+```
 
 3. Install dependencies
-
+```
 pip install -r requirements.txt
-
+```
 
 4. Download YOLOv8 model
 Place your trained YOLOv8 model at:
-
+```
 models/best_yolov8x.pt
-
+```
 
 5. Run the FastAPI app
-
+```
 uvicorn main:app --host 0.0.0.0 --port 8000 --reload
-
+```
 
 
 
@@ -208,13 +208,14 @@ walking or standing with sudden movement
 
 🏗️ Project Structure
 
+```
 anomatrix/
 │── main.py               # FastAPI app & core system
 │── models/               # YOLOv8 models
 │── anomatrix.log         # Logs
 │── requirements.txt      # Dependencies
 │── README.md             # Documentation
-
+```
 
 ---
 
