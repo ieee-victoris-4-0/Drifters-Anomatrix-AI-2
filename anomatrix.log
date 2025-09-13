@@ -398,3 +398,863 @@ rtsp
 2025-09-13 00:52:29,368 - __main__ - INFO - Stopped sequential camera processing thread
 2025-09-13 00:52:29,481 - __main__ - INFO - Shutdown complete
 2025-09-13 00:52:29,482 - __main__ - INFO - Camera refresh task cancelled
+2025-09-13 01:02:42,732 - __main__ - INFO - Starting Anomatrix...
+2025-09-13 01:02:50,496 - __main__ - INFO - Fetched 2 cameras from backend
+2025-09-13 01:02:50,497 - __main__ - INFO - Added camera 1 to processing queue
+2025-09-13 01:02:50,497 - __main__ - INFO - Added camera 2 to processing queue
+2025-09-13 01:02:50,498 - __main__ - INFO - Starting to process camera 1
+2025-09-13 01:02:50,498 - __main__ - INFO - Started sequential camera processing thread
+2025-09-13 01:02:50,498 - __main__ - INFO - API started successfully
+2025-09-13 01:02:51,317 - __main__ - INFO - Fetched 2 cameras from backend
+2025-09-13 01:02:51,318 - __main__ - INFO - Added camera 1 to processing queue
+2025-09-13 01:02:51,318 - __main__ - INFO - Added camera 2 to processing queue
+2025-09-13 01:03:08,692 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/6200832/
+2025-09-13 01:03:08,694 - __main__ - INFO - Processing camera 1 for 30 seconds
+2025-09-13 01:03:21,433 - __main__ - INFO - Finished processing camera 1
+2025-09-13 01:03:21,434 - __main__ - INFO - Starting to process camera 1
+2025-09-13 01:03:21,871 - __main__ - INFO - Fetched 2 cameras from backend
+2025-09-13 01:03:21,872 - __main__ - INFO - Added camera 1 to processing queue
+2025-09-13 01:03:21,872 - __main__ - INFO - Added camera 2 to processing queue
+2025-09-13 01:03:30,075 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/6200832/
+2025-09-13 01:03:30,108 - __main__ - INFO - Processing camera 1 for 30 seconds
+2025-09-13 01:03:51,535 - __main__ - INFO - Finished processing camera 1
+2025-09-13 01:03:51,535 - __main__ - INFO - Starting to process camera 1
+2025-09-13 01:03:53,854 - __main__ - INFO - Fetched 2 cameras from backend
+2025-09-13 01:03:53,855 - __main__ - INFO - Added camera 1 to processing queue
+2025-09-13 01:03:53,855 - __main__ - INFO - Added camera 2 to processing queue
+2025-09-13 01:03:59,979 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/6200832/
+2025-09-13 01:03:59,985 - __main__ - INFO - Processing camera 1 for 30 seconds
+2025-09-13 01:04:22,438 - __main__ - INFO - Finished processing camera 1
+2025-09-13 01:04:22,439 - __main__ - INFO - Starting to process camera 1
+2025-09-13 01:04:25,457 - __main__ - INFO - Fetched 2 cameras from backend
+2025-09-13 01:04:25,458 - __main__ - INFO - Added camera 1 to processing queue
+2025-09-13 01:04:25,458 - __main__ - INFO - Added camera 2 to processing queue
+2025-09-13 01:04:29,966 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/6200832/
+2025-09-13 01:04:29,974 - __main__ - INFO - Processing camera 1 for 30 seconds
+2025-09-13 01:04:52,984 - __main__ - INFO - Finished processing camera 1
+2025-09-13 01:04:52,985 - __main__ - INFO - Starting to process camera 1
+2025-09-13 01:04:56,976 - __main__ - INFO - Fetched 2 cameras from backend
+2025-09-13 01:04:56,978 - __main__ - INFO - Added camera 1 to processing queue
+2025-09-13 01:04:56,979 - __main__ - INFO - Added camera 2 to processing queue
+2025-09-13 01:05:09,800 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/6200832/
+2025-09-13 01:05:09,806 - __main__ - INFO - Processing camera 1 for 30 seconds
+2025-09-13 01:05:24,026 - __main__ - INFO - Finished processing camera 1
+2025-09-13 01:05:24,027 - __main__ - INFO - Starting to process camera 1
+2025-09-13 01:05:32,880 - __main__ - INFO - Fetched 2 cameras from backend
+2025-09-13 01:05:32,881 - __main__ - INFO - Added camera 1 to processing queue
+2025-09-13 01:05:32,882 - __main__ - INFO - Added camera 2 to processing queue
+2025-09-13 01:05:34,699 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/6200832/
+2025-09-13 01:05:34,704 - __main__ - INFO - Processing camera 1 for 30 seconds
+2025-09-13 01:05:54,881 - __main__ - INFO - Finished processing camera 1
+2025-09-13 01:05:54,883 - __main__ - INFO - Starting to process camera 1
+2025-09-13 01:06:05,691 - __main__ - INFO - Fetched 2 cameras from backend
+2025-09-13 01:06:05,692 - __main__ - INFO - Added camera 1 to processing queue
+2025-09-13 01:06:05,693 - __main__ - INFO - Added camera 2 to processing queue
+2025-09-13 01:06:14,580 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/6200832/
+2025-09-13 01:06:14,589 - __main__ - INFO - Processing camera 1 for 30 seconds
+2025-09-13 01:06:33,112 - __main__ - INFO - Finished processing camera 1
+2025-09-13 01:06:33,112 - __main__ - INFO - Starting to process camera 1
+2025-09-13 01:06:37,012 - __main__ - INFO - Fetched 2 cameras from backend
+2025-09-13 01:06:37,013 - __main__ - INFO - Added camera 1 to processing queue
+2025-09-13 01:06:37,013 - __main__ - INFO - Added camera 2 to processing queue
+2025-09-13 01:06:46,858 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/6200832/
+2025-09-13 01:06:46,863 - __main__ - INFO - Processing camera 1 for 30 seconds
+2025-09-13 01:07:06,513 - __main__ - INFO - Finished processing camera 1
+2025-09-13 01:07:06,514 - __main__ - INFO - Starting to process camera 1
+2025-09-13 01:07:07,541 - __main__ - INFO - Fetched 2 cameras from backend
+2025-09-13 01:07:07,542 - __main__ - INFO - Added camera 1 to processing queue
+2025-09-13 01:07:07,542 - __main__ - INFO - Added camera 2 to processing queue
+2025-09-13 01:07:38,451 - __main__ - INFO - Fetched 2 cameras from backend
+2025-09-13 01:07:38,451 - __main__ - INFO - Added camera 1 to processing queue
+2025-09-13 01:07:38,452 - __main__ - INFO - Added camera 2 to processing queue
+2025-09-13 01:07:52,924 - __main__ - WARNING - Test frame capture failed for https://www.pexels.com/download/video/6200832/
+2025-09-13 01:07:52,924 - __main__ - ERROR - Failed to create capture for camera 1
+2025-09-13 01:07:52,924 - __main__ - INFO - Starting to process camera 1
+2025-09-13 01:08:06,666 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/6200832/
+2025-09-13 01:08:06,673 - __main__ - INFO - Processing camera 1 for 30 seconds
+2025-09-13 01:08:08,872 - __main__ - INFO - Fetched 2 cameras from backend
+2025-09-13 01:08:08,874 - __main__ - INFO - Added camera 1 to processing queue
+2025-09-13 01:08:08,875 - __main__ - INFO - Added camera 2 to processing queue
+2025-09-13 01:08:23,360 - __main__ - INFO - Finished processing camera 1
+2025-09-13 01:08:23,361 - __main__ - INFO - Starting to process camera 1
+2025-09-13 01:08:36,583 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/6200832/
+2025-09-13 01:08:36,589 - __main__ - INFO - Processing camera 1 for 30 seconds
+2025-09-13 01:08:39,415 - __main__ - INFO - Fetched 2 cameras from backend
+2025-09-13 01:08:39,416 - __main__ - INFO - Added camera 1 to processing queue
+2025-09-13 01:08:39,416 - __main__ - INFO - Added camera 2 to processing queue
+2025-09-13 01:08:54,645 - __main__ - INFO - Finished processing camera 1
+2025-09-13 01:08:54,645 - __main__ - INFO - Starting to process camera 1
+2025-09-13 01:09:04,520 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/6200832/
+2025-09-13 01:09:04,526 - __main__ - INFO - Processing camera 1 for 30 seconds
+2025-09-13 01:09:10,445 - __main__ - INFO - Fetched 2 cameras from backend
+2025-09-13 01:09:10,445 - __main__ - INFO - Added camera 1 to processing queue
+2025-09-13 01:09:10,446 - __main__ - INFO - Added camera 2 to processing queue
+2025-09-13 01:09:25,278 - __main__ - INFO - Finished processing camera 1
+2025-09-13 01:09:25,279 - __main__ - INFO - Starting to process camera 1
+2025-09-13 01:09:34,766 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/6200832/
+2025-09-13 01:09:34,774 - __main__ - INFO - Processing camera 1 for 30 seconds
+2025-09-13 01:09:42,606 - __main__ - INFO - Fetched 2 cameras from backend
+2025-09-13 01:09:42,608 - __main__ - INFO - Added camera 1 to processing queue
+2025-09-13 01:09:42,608 - __main__ - INFO - Added camera 2 to processing queue
+2025-09-13 01:09:55,574 - __main__ - INFO - Finished processing camera 1
+2025-09-13 01:09:55,576 - __main__ - INFO - Starting to process camera 1
+2025-09-13 01:10:10,517 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/6200832/
+2025-09-13 01:10:10,522 - __main__ - INFO - Processing camera 1 for 30 seconds
+2025-09-13 01:10:14,424 - __main__ - INFO - Fetched 2 cameras from backend
+2025-09-13 01:10:14,425 - __main__ - INFO - Added camera 1 to processing queue
+2025-09-13 01:10:14,426 - __main__ - INFO - Added camera 2 to processing queue
+2025-09-13 01:10:26,259 - __main__ - INFO - Finished processing camera 1
+2025-09-13 01:10:26,260 - __main__ - INFO - Starting to process camera 1
+2025-09-13 01:10:37,278 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/6200832/
+2025-09-13 01:10:37,284 - __main__ - INFO - Processing camera 1 for 30 seconds
+2025-09-13 01:10:46,484 - __main__ - INFO - Fetched 2 cameras from backend
+2025-09-13 01:10:46,485 - __main__ - INFO - Added camera 1 to processing queue
+2025-09-13 01:10:46,486 - __main__ - INFO - Added camera 2 to processing queue
+2025-09-13 01:10:56,657 - __main__ - INFO - Finished processing camera 1
+2025-09-13 01:10:56,657 - __main__ - INFO - Starting to process camera 1
+2025-09-13 01:11:02,569 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/6200832/
+2025-09-13 01:11:02,575 - __main__ - INFO - Processing camera 1 for 30 seconds
+2025-09-13 01:11:18,144 - __main__ - INFO - Fetched 2 cameras from backend
+2025-09-13 01:11:18,145 - __main__ - INFO - Added camera 1 to processing queue
+2025-09-13 01:11:18,146 - __main__ - INFO - Added camera 2 to processing queue
+2025-09-13 01:11:27,325 - __main__ - INFO - Finished processing camera 1
+2025-09-13 01:11:27,325 - __main__ - INFO - Starting to process camera 1
+2025-09-13 01:11:43,650 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/6200832/
+2025-09-13 01:11:43,657 - __main__ - INFO - Processing camera 1 for 30 seconds
+2025-09-13 01:11:51,261 - __main__ - INFO - Fetched 2 cameras from backend
+2025-09-13 01:11:51,263 - __main__ - INFO - Added camera 1 to processing queue
+2025-09-13 01:11:51,264 - __main__ - INFO - Added camera 2 to processing queue
+2025-09-13 01:11:57,593 - __main__ - INFO - Finished processing camera 1
+2025-09-13 01:11:57,593 - __main__ - INFO - Starting to process camera 1
+2025-09-13 01:12:03,861 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/6200832/
+2025-09-13 01:12:03,869 - __main__ - INFO - Processing camera 1 for 30 seconds
+2025-09-13 01:12:21,907 - __main__ - INFO - Fetched 2 cameras from backend
+2025-09-13 01:12:21,909 - __main__ - INFO - Added camera 1 to processing queue
+2025-09-13 01:12:21,909 - __main__ - INFO - Added camera 2 to processing queue
+2025-09-13 01:12:27,852 - __main__ - INFO - Finished processing camera 1
+2025-09-13 01:12:27,852 - __main__ - INFO - Starting to process camera 1
+2025-09-13 01:12:35,499 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/6200832/
+2025-09-13 01:12:35,504 - __main__ - INFO - Processing camera 1 for 30 seconds
+2025-09-13 01:12:52,971 - __main__ - INFO - Fetched 2 cameras from backend
+2025-09-13 01:12:52,972 - __main__ - INFO - Added camera 1 to processing queue
+2025-09-13 01:12:52,972 - __main__ - INFO - Added camera 2 to processing queue
+2025-09-13 01:12:58,932 - __main__ - INFO - Finished processing camera 1
+2025-09-13 01:12:58,933 - __main__ - INFO - Starting to process camera 1
+2025-09-13 01:13:08,981 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/6200832/
+2025-09-13 01:13:08,985 - __main__ - INFO - Processing camera 1 for 30 seconds
+2025-09-13 01:13:26,457 - __main__ - INFO - Fetched 2 cameras from backend
+2025-09-13 01:13:26,459 - __main__ - INFO - Added camera 1 to processing queue
+2025-09-13 01:13:26,459 - __main__ - INFO - Added camera 2 to processing queue
+2025-09-13 01:13:29,258 - __main__ - INFO - Finished processing camera 1
+2025-09-13 01:13:29,260 - __main__ - INFO - Starting to process camera 1
+2025-09-13 01:13:38,323 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/6200832/
+2025-09-13 01:13:38,329 - __main__ - INFO - Processing camera 1 for 30 seconds
+2025-09-13 01:13:58,110 - __main__ - INFO - Fetched 2 cameras from backend
+2025-09-13 01:13:58,111 - __main__ - INFO - Added camera 1 to processing queue
+2025-09-13 01:13:58,112 - __main__ - INFO - Added camera 2 to processing queue
+2025-09-13 01:13:59,500 - __main__ - INFO - Finished processing camera 1
+2025-09-13 01:13:59,502 - __main__ - INFO - Starting to process camera 1
+2025-09-13 01:14:10,338 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/6200832/
+2025-09-13 01:14:10,345 - __main__ - INFO - Processing camera 1 for 30 seconds
+2025-09-13 01:14:28,985 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 01:14:28,986 - __main__ - INFO - Added camera 1 to processing queue
+2025-09-13 01:14:28,987 - __main__ - INFO - Added camera 2 to processing queue
+2025-09-13 01:14:28,987 - __main__ - INFO - Added camera 3 to processing queue
+2025-09-13 01:14:29,763 - __main__ - INFO - Finished processing camera 1
+2025-09-13 01:14:29,764 - __main__ - INFO - Starting to process camera 1
+2025-09-13 01:14:38,392 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/6200832/
+2025-09-13 01:14:38,397 - __main__ - INFO - Processing camera 1 for 30 seconds
+2025-09-13 01:14:59,711 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 01:14:59,712 - __main__ - INFO - Added camera 1 to processing queue
+2025-09-13 01:14:59,712 - __main__ - INFO - Added camera 2 to processing queue
+2025-09-13 01:14:59,713 - __main__ - INFO - Added camera 3 to processing queue
+2025-09-13 01:15:00,170 - __main__ - INFO - Finished processing camera 1
+2025-09-13 01:15:00,171 - __main__ - INFO - Starting to process camera 1
+2025-09-13 01:15:09,115 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/6200832/
+2025-09-13 01:15:09,121 - __main__ - INFO - Processing camera 1 for 30 seconds
+2025-09-13 01:15:34,239 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 01:15:34,240 - __main__ - INFO - Added camera 1 to processing queue
+2025-09-13 01:15:34,240 - __main__ - INFO - Added camera 2 to processing queue
+2025-09-13 01:15:34,241 - __main__ - INFO - Added camera 3 to processing queue
+2025-09-13 01:15:34,848 - __main__ - INFO - Finished processing camera 1
+2025-09-13 01:15:34,851 - __main__ - INFO - Starting to process camera 1
+2025-09-13 01:16:01,976 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/6200832/
+2025-09-13 01:16:01,980 - __main__ - INFO - Processing camera 1 for 30 seconds
+2025-09-13 01:16:05,273 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 01:16:05,274 - __main__ - INFO - Added camera 1 to processing queue
+2025-09-13 01:16:05,274 - __main__ - INFO - Added camera 2 to processing queue
+2025-09-13 01:16:05,274 - __main__ - INFO - Added camera 3 to processing queue
+2025-09-13 01:16:06,856 - __main__ - INFO - Finished processing camera 1
+2025-09-13 01:16:06,858 - __main__ - INFO - Starting to process camera 1
+2025-09-13 01:16:35,373 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/6200832/
+2025-09-13 01:16:35,376 - __main__ - INFO - Processing camera 1 for 30 seconds
+2025-09-13 01:16:39,384 - __main__ - INFO - Finished processing camera 1
+2025-09-13 01:16:39,384 - __main__ - INFO - Starting to process camera 2
+2025-09-13 01:16:39,425 - __main__ - ERROR - Failed to create capture for camera 2
+2025-09-13 01:16:39,425 - __main__ - INFO - Starting to process camera 3
+2025-09-13 01:16:39,425 - __main__ - ERROR - Failed to create capture for camera 3
+2025-09-13 01:16:41,478 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-13 01:16:41,481 - __main__ - INFO - Added camera 3 to processing queue
+2025-09-13 01:16:41,481 - __main__ - INFO - Starting to process camera 3
+2025-09-13 01:16:41,482 - __main__ - ERROR - Failed to create capture for camera 3
+2025-09-13 01:17:12,531 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-13 01:17:12,532 - __main__ - INFO - Added camera 3 to processing queue
+2025-09-13 01:17:12,532 - __main__ - INFO - Starting to process camera 3
+2025-09-13 01:17:12,533 - __main__ - ERROR - Failed to create capture for camera 3
+2025-09-13 01:17:44,316 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-13 01:17:44,317 - __main__ - INFO - Added camera 3 to processing queue
+2025-09-13 01:17:44,317 - __main__ - INFO - Starting to process camera 3
+2025-09-13 01:17:44,318 - __main__ - ERROR - Failed to create capture for camera 3
+2025-09-13 01:18:16,851 - __main__ - ERROR - Failed to fetch cameras: HTTP 404
+2025-09-13 01:18:47,328 - __main__ - ERROR - Failed to fetch cameras: HTTP 404
+2025-09-13 01:19:09,546 - __main__ - INFO - Shutting down...
+2025-09-13 03:04:30,631 - __main__ - INFO - Starting Anomatrix...
+2025-09-13 03:04:31,203 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:04:31,205 - __main__ - INFO - Added camera 8 to processing queue
+2025-09-13 03:04:31,205 - __main__ - INFO - Added camera 9 to processing queue
+2025-09-13 03:04:31,205 - __main__ - INFO - Added camera 11 to processing queue
+2025-09-13 03:04:31,206 - __main__ - INFO - Starting to process camera 8
+2025-09-13 03:04:31,206 - __main__ - INFO - Started sequential camera processing thread
+2025-09-13 03:04:31,210 - __main__ - INFO - API started successfully
+2025-09-13 03:04:31,642 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:04:31,643 - __main__ - INFO - Added camera 8 to processing queue
+2025-09-13 03:04:31,644 - __main__ - INFO - Added camera 9 to processing queue
+2025-09-13 03:04:31,644 - __main__ - INFO - Added camera 11 to processing queue
+2025-09-13 03:04:33,162 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:04:33,167 - __main__ - INFO - Processing camera 8 for 30 seconds
+2025-09-13 03:05:00,521 - __main__ - ERROR - Too many consecutive failures for camera 8
+2025-09-13 03:05:00,564 - __main__ - INFO - Finished processing camera 8
+2025-09-13 03:05:00,564 - __main__ - INFO - Starting to process camera 8
+2025-09-13 03:05:02,562 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:05:02,564 - __main__ - INFO - Added camera 8 to processing queue
+2025-09-13 03:05:02,564 - __main__ - INFO - Added camera 9 to processing queue
+2025-09-13 03:05:02,564 - __main__ - INFO - Added camera 11 to processing queue
+2025-09-13 03:05:03,879 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:05:03,894 - __main__ - INFO - Processing camera 8 for 30 seconds
+2025-09-13 03:05:23,530 - __main__ - ERROR - Too many consecutive failures for camera 8
+2025-09-13 03:05:23,546 - __main__ - INFO - Finished processing camera 8
+2025-09-13 03:05:23,547 - __main__ - INFO - Starting to process camera 8
+2025-09-13 03:05:25,536 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:05:25,541 - __main__ - INFO - Processing camera 8 for 30 seconds
+2025-09-13 03:05:32,986 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:05:32,987 - __main__ - INFO - Added camera 8 to processing queue
+2025-09-13 03:05:32,987 - __main__ - INFO - Added camera 9 to processing queue
+2025-09-13 03:05:32,987 - __main__ - INFO - Added camera 11 to processing queue
+2025-09-13 03:05:49,187 - __main__ - ERROR - Too many consecutive failures for camera 8
+2025-09-13 03:05:49,206 - __main__ - INFO - Finished processing camera 8
+2025-09-13 03:05:49,206 - __main__ - INFO - Starting to process camera 8
+2025-09-13 03:05:54,232 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:05:54,238 - __main__ - INFO - Processing camera 8 for 30 seconds
+2025-09-13 03:06:03,558 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:06:03,558 - __main__ - INFO - Added camera 8 to processing queue
+2025-09-13 03:06:03,559 - __main__ - INFO - Added camera 9 to processing queue
+2025-09-13 03:06:03,559 - __main__ - INFO - Added camera 11 to processing queue
+2025-09-13 03:06:19,428 - __main__ - INFO - Finished processing camera 8
+2025-09-13 03:06:19,429 - __main__ - INFO - Starting to process camera 8
+2025-09-13 03:06:22,058 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:06:22,068 - __main__ - INFO - Processing camera 8 for 30 seconds
+2025-09-13 03:06:35,103 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:06:35,104 - __main__ - INFO - Added camera 8 to processing queue
+2025-09-13 03:06:35,105 - __main__ - INFO - Added camera 9 to processing queue
+2025-09-13 03:06:35,105 - __main__ - INFO - Added camera 11 to processing queue
+2025-09-13 03:06:49,483 - __main__ - INFO - Finished processing camera 8
+2025-09-13 03:06:49,485 - __main__ - INFO - Starting to process camera 8
+2025-09-13 03:06:54,194 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:06:54,205 - __main__ - INFO - Processing camera 8 for 30 seconds
+2025-09-13 03:07:05,871 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:07:05,872 - __main__ - INFO - Added camera 8 to processing queue
+2025-09-13 03:07:05,873 - __main__ - INFO - Added camera 9 to processing queue
+2025-09-13 03:07:05,873 - __main__ - INFO - Added camera 11 to processing queue
+2025-09-13 03:07:19,603 - __main__ - INFO - Finished processing camera 8
+2025-09-13 03:07:19,604 - __main__ - INFO - Starting to process camera 8
+2025-09-13 03:07:22,054 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:07:22,065 - __main__ - INFO - Processing camera 8 for 30 seconds
+2025-09-13 03:07:36,827 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:07:36,829 - __main__ - INFO - Added camera 8 to processing queue
+2025-09-13 03:07:36,829 - __main__ - INFO - Added camera 9 to processing queue
+2025-09-13 03:07:36,830 - __main__ - INFO - Added camera 11 to processing queue
+2025-09-13 03:07:47,935 - __main__ - ERROR - Too many consecutive failures for camera 8
+2025-09-13 03:07:47,957 - __main__ - INFO - Finished processing camera 8
+2025-09-13 03:07:47,958 - __main__ - INFO - Starting to process camera 8
+2025-09-13 03:07:50,901 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:07:50,906 - __main__ - INFO - Processing camera 8 for 30 seconds
+2025-09-13 03:08:07,303 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:08:07,304 - __main__ - INFO - Added camera 8 to processing queue
+2025-09-13 03:08:07,304 - __main__ - INFO - Added camera 9 to processing queue
+2025-09-13 03:08:07,305 - __main__ - INFO - Added camera 11 to processing queue
+2025-09-13 03:08:15,773 - __main__ - ERROR - Too many consecutive failures for camera 8
+2025-09-13 03:08:15,793 - __main__ - INFO - Finished processing camera 8
+2025-09-13 03:08:15,793 - __main__ - INFO - Starting to process camera 8
+2025-09-13 03:08:17,465 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:08:17,471 - __main__ - INFO - Processing camera 8 for 30 seconds
+2025-09-13 03:08:37,735 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:08:37,737 - __main__ - INFO - Added camera 8 to processing queue
+2025-09-13 03:08:37,737 - __main__ - INFO - Added camera 9 to processing queue
+2025-09-13 03:08:37,738 - __main__ - INFO - Added camera 11 to processing queue
+2025-09-13 03:08:40,417 - __main__ - ERROR - Too many consecutive failures for camera 8
+2025-09-13 03:08:40,449 - __main__ - INFO - Finished processing camera 8
+2025-09-13 03:08:40,450 - __main__ - INFO - Starting to process camera 8
+2025-09-13 03:08:43,368 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:08:43,375 - __main__ - INFO - Processing camera 8 for 30 seconds
+2025-09-13 03:09:06,153 - __main__ - ERROR - Too many consecutive failures for camera 8
+2025-09-13 03:09:06,173 - __main__ - INFO - Finished processing camera 8
+2025-09-13 03:09:06,175 - __main__ - INFO - Starting to process camera 9
+2025-09-13 03:09:08,298 - __main__ - ERROR - Failed to fetch cameras: HTTP 404
+2025-09-13 03:09:09,389 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/6200832/
+2025-09-13 03:09:09,403 - __main__ - INFO - Processing camera 9 for 30 seconds
+2025-09-13 03:09:36,440 - __main__ - INFO - Finished processing camera 9
+2025-09-13 03:09:36,442 - __main__ - INFO - Starting to process camera 11
+2025-09-13 03:09:38,813 - __main__ - ERROR - Failed to fetch cameras: HTTP 404
+2025-09-13 03:09:43,422 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/7777757/
+2025-09-13 03:09:43,428 - __main__ - INFO - Processing camera 11 for 30 seconds
+2025-09-13 03:10:06,655 - __main__ - INFO - Finished processing camera 11
+2025-09-13 03:10:09,243 - __main__ - ERROR - Failed to fetch cameras: HTTP 404
+2025-09-13 03:10:39,681 - __main__ - ERROR - Failed to fetch cameras: HTTP 404
+2025-09-13 03:11:10,128 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-13 03:11:10,129 - __main__ - INFO - Added camera 12 to processing queue
+2025-09-13 03:11:10,130 - __main__ - INFO - Starting to process camera 12
+2025-09-13 03:11:10,506 - __main__ - ERROR - Failed to create capture for camera 12
+2025-09-13 03:11:40,586 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-13 03:11:40,587 - __main__ - INFO - Added camera 12 to processing queue
+2025-09-13 03:11:40,587 - __main__ - INFO - Starting to process camera 12
+2025-09-13 03:11:40,930 - __main__ - ERROR - Failed to create capture for camera 12
+2025-09-13 03:12:11,351 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-13 03:12:11,352 - __main__ - INFO - Added camera 12 to processing queue
+2025-09-13 03:12:11,353 - __main__ - INFO - Starting to process camera 12
+2025-09-13 03:12:11,694 - __main__ - ERROR - Failed to create capture for camera 12
+2025-09-13 03:12:41,792 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-13 03:12:41,795 - __main__ - INFO - Added camera 12 to processing queue
+2025-09-13 03:12:41,795 - __main__ - INFO - Starting to process camera 12
+2025-09-13 03:12:42,233 - __main__ - ERROR - Failed to create capture for camera 12
+2025-09-13 03:13:12,263 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-13 03:13:12,264 - __main__ - INFO - Added camera 12 to processing queue
+2025-09-13 03:13:12,265 - __main__ - INFO - Starting to process camera 12
+2025-09-13 03:13:12,578 - __main__ - ERROR - Failed to create capture for camera 12
+2025-09-13 03:13:42,676 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-13 03:13:42,677 - __main__ - INFO - Added camera 12 to processing queue
+2025-09-13 03:13:42,677 - __main__ - INFO - Starting to process camera 12
+2025-09-13 03:13:43,398 - __main__ - ERROR - Failed to create capture for camera 12
+2025-09-13 03:14:13,110 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-13 03:14:13,111 - __main__ - INFO - Added camera 12 to processing queue
+2025-09-13 03:14:13,111 - __main__ - INFO - Starting to process camera 12
+2025-09-13 03:14:13,467 - __main__ - ERROR - Failed to create capture for camera 12
+2025-09-13 03:14:43,628 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-13 03:14:43,630 - __main__ - INFO - Added camera 12 to processing queue
+2025-09-13 03:14:43,630 - __main__ - INFO - Starting to process camera 12
+2025-09-13 03:14:43,975 - __main__ - ERROR - Failed to create capture for camera 12
+2025-09-13 03:15:14,023 - __main__ - ERROR - Failed to fetch cameras: HTTP 404
+2025-09-13 03:15:44,441 - __main__ - ERROR - Failed to fetch cameras: HTTP 404
+2025-09-13 03:16:14,883 - __main__ - ERROR - Failed to fetch cameras: HTTP 404
+2025-09-13 03:16:45,300 - __main__ - ERROR - Failed to fetch cameras: HTTP 404
+2025-09-13 03:17:15,812 - __main__ - ERROR - Failed to fetch cameras: HTTP 404
+2025-09-13 03:17:46,247 - __main__ - ERROR - Failed to fetch cameras: HTTP 404
+2025-09-13 03:18:16,661 - __main__ - ERROR - Failed to fetch cameras: HTTP 404
+2025-09-13 03:18:47,097 - __main__ - ERROR - Failed to fetch cameras: HTTP 404
+2025-09-13 03:19:17,509 - __main__ - INFO - Fetched 1 cameras from backend
+2025-09-13 03:19:17,510 - __main__ - INFO - Added camera 13 to processing queue
+2025-09-13 03:19:17,510 - __main__ - INFO - Starting to process camera 13
+2025-09-13 03:19:19,337 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:19:19,343 - __main__ - INFO - Processing camera 13 for 30 seconds
+2025-09-13 03:19:39,962 - __main__ - ERROR - Too many consecutive failures for camera 13
+2025-09-13 03:19:39,986 - __main__ - INFO - Finished processing camera 13
+2025-09-13 03:19:47,931 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:19:47,932 - __main__ - INFO - Added camera 13 to processing queue
+2025-09-13 03:19:47,932 - __main__ - INFO - Starting to process camera 13
+2025-09-13 03:19:47,933 - __main__ - INFO - Added camera 14 to processing queue
+2025-09-13 03:19:47,933 - __main__ - INFO - Added camera 15 to processing queue
+2025-09-13 03:19:50,511 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:19:50,516 - __main__ - INFO - Processing camera 13 for 30 seconds
+2025-09-13 03:20:15,644 - __main__ - ERROR - Too many consecutive failures for camera 13
+2025-09-13 03:20:15,668 - __main__ - INFO - Finished processing camera 13
+2025-09-13 03:20:15,669 - __main__ - INFO - Starting to process camera 14
+2025-09-13 03:20:18,395 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:20:18,396 - __main__ - INFO - Added camera 13 to processing queue
+2025-09-13 03:20:18,397 - __main__ - INFO - Added camera 14 to processing queue
+2025-09-13 03:20:18,397 - __main__ - INFO - Added camera 15 to processing queue
+2025-09-13 03:20:19,120 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/6200832/
+2025-09-13 03:20:19,129 - __main__ - INFO - Processing camera 14 for 30 seconds
+2025-09-13 03:20:46,102 - __main__ - INFO - Finished processing camera 14
+2025-09-13 03:20:46,102 - __main__ - INFO - Starting to process camera 13
+2025-09-13 03:20:48,061 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:20:48,065 - __main__ - INFO - Processing camera 13 for 30 seconds
+2025-09-13 03:20:48,828 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:20:48,829 - __main__ - INFO - Added camera 13 to processing queue
+2025-09-13 03:20:48,830 - __main__ - INFO - Added camera 14 to processing queue
+2025-09-13 03:20:48,830 - __main__ - INFO - Added camera 15 to processing queue
+2025-09-13 03:21:13,701 - __main__ - ERROR - Too many consecutive failures for camera 13
+2025-09-13 03:21:13,724 - __main__ - INFO - Finished processing camera 13
+2025-09-13 03:21:13,724 - __main__ - INFO - Starting to process camera 13
+2025-09-13 03:21:15,673 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:21:15,679 - __main__ - INFO - Processing camera 13 for 30 seconds
+2025-09-13 03:21:19,239 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:21:19,240 - __main__ - INFO - Added camera 13 to processing queue
+2025-09-13 03:21:19,240 - __main__ - INFO - Added camera 14 to processing queue
+2025-09-13 03:21:19,240 - __main__ - INFO - Added camera 15 to processing queue
+2025-09-13 03:21:41,580 - __main__ - ERROR - Too many consecutive failures for camera 13
+2025-09-13 03:21:41,604 - __main__ - INFO - Finished processing camera 13
+2025-09-13 03:21:41,604 - __main__ - INFO - Starting to process camera 13
+2025-09-13 03:21:43,709 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:21:43,715 - __main__ - INFO - Processing camera 13 for 30 seconds
+2025-09-13 03:21:49,707 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:21:49,713 - __main__ - INFO - Added camera 13 to processing queue
+2025-09-13 03:21:49,713 - __main__ - INFO - Added camera 14 to processing queue
+2025-09-13 03:21:49,714 - __main__ - INFO - Added camera 15 to processing queue
+2025-09-13 03:22:09,668 - __main__ - ERROR - Too many consecutive failures for camera 13
+2025-09-13 03:22:09,690 - __main__ - INFO - Finished processing camera 13
+2025-09-13 03:22:09,691 - __main__ - INFO - Starting to process camera 13
+2025-09-13 03:22:11,366 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:22:11,372 - __main__ - INFO - Processing camera 13 for 30 seconds
+2025-09-13 03:22:20,783 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:22:20,786 - __main__ - INFO - Added camera 13 to processing queue
+2025-09-13 03:22:20,786 - __main__ - INFO - Added camera 14 to processing queue
+2025-09-13 03:22:20,786 - __main__ - INFO - Added camera 15 to processing queue
+2025-09-13 03:22:39,720 - __main__ - INFO - Finished processing camera 13
+2025-09-13 03:22:39,721 - __main__ - INFO - Starting to process camera 13
+2025-09-13 03:22:41,484 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:22:41,489 - __main__ - INFO - Processing camera 13 for 30 seconds
+2025-09-13 03:22:51,227 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:22:51,228 - __main__ - INFO - Added camera 13 to processing queue
+2025-09-13 03:22:51,228 - __main__ - INFO - Added camera 14 to processing queue
+2025-09-13 03:22:51,228 - __main__ - INFO - Added camera 15 to processing queue
+2025-09-13 03:23:06,961 - __main__ - ERROR - Too many consecutive failures for camera 13
+2025-09-13 03:23:06,987 - __main__ - INFO - Finished processing camera 13
+2025-09-13 03:23:06,987 - __main__ - INFO - Starting to process camera 13
+2025-09-13 03:23:09,999 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:23:10,004 - __main__ - INFO - Processing camera 13 for 30 seconds
+2025-09-13 03:23:21,940 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:23:21,941 - __main__ - INFO - Added camera 13 to processing queue
+2025-09-13 03:23:21,941 - __main__ - INFO - Added camera 14 to processing queue
+2025-09-13 03:23:21,942 - __main__ - INFO - Added camera 15 to processing queue
+2025-09-13 03:23:36,354 - __main__ - ERROR - Too many consecutive failures for camera 13
+2025-09-13 03:23:36,380 - __main__ - INFO - Finished processing camera 13
+2025-09-13 03:23:36,381 - __main__ - INFO - Starting to process camera 13
+2025-09-13 03:23:38,139 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:23:38,144 - __main__ - INFO - Processing camera 13 for 30 seconds
+2025-09-13 03:23:52,345 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:23:52,346 - __main__ - INFO - Added camera 13 to processing queue
+2025-09-13 03:23:52,346 - __main__ - INFO - Added camera 14 to processing queue
+2025-09-13 03:23:52,347 - __main__ - INFO - Added camera 15 to processing queue
+2025-09-13 03:24:01,112 - __main__ - ERROR - Too many consecutive failures for camera 13
+2025-09-13 03:24:01,143 - __main__ - INFO - Finished processing camera 13
+2025-09-13 03:24:01,143 - __main__ - INFO - Starting to process camera 13
+2025-09-13 03:24:03,139 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:24:03,143 - __main__ - INFO - Processing camera 13 for 30 seconds
+2025-09-13 03:24:23,793 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:24:23,794 - __main__ - INFO - Added camera 13 to processing queue
+2025-09-13 03:24:23,795 - __main__ - INFO - Added camera 14 to processing queue
+2025-09-13 03:24:23,795 - __main__ - INFO - Added camera 15 to processing queue
+2025-09-13 03:24:28,104 - __main__ - ERROR - Too many consecutive failures for camera 13
+2025-09-13 03:24:28,126 - __main__ - INFO - Finished processing camera 13
+2025-09-13 03:24:28,127 - __main__ - INFO - Starting to process camera 13
+2025-09-13 03:24:30,017 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:24:30,022 - __main__ - INFO - Processing camera 13 for 30 seconds
+2025-09-13 03:24:54,206 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:24:54,208 - __main__ - INFO - Added camera 13 to processing queue
+2025-09-13 03:24:54,209 - __main__ - INFO - Added camera 14 to processing queue
+2025-09-13 03:24:54,210 - __main__ - INFO - Added camera 15 to processing queue
+2025-09-13 03:24:56,598 - __main__ - ERROR - Too many consecutive failures for camera 13
+2025-09-13 03:24:56,620 - __main__ - INFO - Finished processing camera 13
+2025-09-13 03:24:56,620 - __main__ - INFO - Starting to process camera 13
+2025-09-13 03:24:58,715 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:24:58,720 - __main__ - INFO - Processing camera 13 for 30 seconds
+2025-09-13 03:25:24,658 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:25:24,659 - __main__ - INFO - Added camera 13 to processing queue
+2025-09-13 03:25:24,659 - __main__ - INFO - Added camera 14 to processing queue
+2025-09-13 03:25:24,659 - __main__ - INFO - Added camera 15 to processing queue
+2025-09-13 03:25:24,671 - __main__ - ERROR - Too many consecutive failures for camera 13
+2025-09-13 03:25:24,698 - __main__ - INFO - Finished processing camera 13
+2025-09-13 03:25:24,698 - __main__ - INFO - Starting to process camera 13
+2025-09-13 03:25:26,754 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:25:26,759 - __main__ - INFO - Processing camera 13 for 30 seconds
+2025-09-13 03:25:54,790 - __main__ - INFO - Finished processing camera 13
+2025-09-13 03:25:54,791 - __main__ - INFO - Starting to process camera 14
+2025-09-13 03:25:55,756 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:25:55,757 - __main__ - INFO - Added camera 13 to processing queue
+2025-09-13 03:25:55,758 - __main__ - INFO - Added camera 14 to processing queue
+2025-09-13 03:25:55,758 - __main__ - INFO - Added camera 15 to processing queue
+2025-09-13 03:26:04,287 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/6200832/
+2025-09-13 03:26:04,294 - __main__ - INFO - Processing camera 14 for 30 seconds
+2025-09-13 03:26:25,651 - __main__ - INFO - Finished processing camera 14
+2025-09-13 03:26:25,652 - __main__ - INFO - Starting to process camera 13
+2025-09-13 03:26:26,197 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:26:26,198 - __main__ - INFO - Added camera 13 to processing queue
+2025-09-13 03:26:26,199 - __main__ - INFO - Added camera 14 to processing queue
+2025-09-13 03:26:26,199 - __main__ - INFO - Added camera 15 to processing queue
+2025-09-13 03:26:27,310 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:26:27,316 - __main__ - INFO - Processing camera 13 for 30 seconds
+2025-09-13 03:26:50,774 - __main__ - ERROR - Too many consecutive failures for camera 13
+2025-09-13 03:26:50,796 - __main__ - INFO - Finished processing camera 13
+2025-09-13 03:26:50,797 - __main__ - INFO - Starting to process camera 13
+2025-09-13 03:26:53,283 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:26:53,288 - __main__ - INFO - Processing camera 13 for 30 seconds
+2025-09-13 03:26:56,899 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:26:56,900 - __main__ - INFO - Added camera 13 to processing queue
+2025-09-13 03:26:56,900 - __main__ - INFO - Added camera 14 to processing queue
+2025-09-13 03:26:56,901 - __main__ - INFO - Added camera 15 to processing queue
+2025-09-13 03:27:09,549 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:27:09,550 - __main__ - INFO - Added camera 13 to processing queue
+2025-09-13 03:27:09,550 - __main__ - INFO - Added camera 14 to processing queue
+2025-09-13 03:27:09,550 - __main__ - INFO - Added camera 15 to processing queue
+2025-09-13 03:27:16,490 - __main__ - ERROR - Too many consecutive failures for camera 13
+2025-09-13 03:27:16,510 - __main__ - INFO - Finished processing camera 13
+2025-09-13 03:27:16,510 - __main__ - INFO - Starting to process camera 13
+2025-09-13 03:27:18,405 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:27:18,412 - __main__ - INFO - Processing camera 13 for 30 seconds
+2025-09-13 03:27:28,378 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:27:28,379 - __main__ - INFO - Added camera 13 to processing queue
+2025-09-13 03:27:28,380 - __main__ - INFO - Added camera 14 to processing queue
+2025-09-13 03:27:28,380 - __main__ - INFO - Added camera 15 to processing queue
+2025-09-13 03:27:38,940 - __main__ - ERROR - Too many consecutive failures for camera 13
+2025-09-13 03:27:38,963 - __main__ - INFO - Finished processing camera 13
+2025-09-13 03:27:38,964 - __main__ - INFO - Starting to process camera 13
+2025-09-13 03:27:41,751 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:27:41,756 - __main__ - INFO - Processing camera 13 for 30 seconds
+2025-09-13 03:27:58,797 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:27:58,799 - __main__ - INFO - Added camera 13 to processing queue
+2025-09-13 03:27:58,799 - __main__ - INFO - Added camera 14 to processing queue
+2025-09-13 03:27:58,799 - __main__ - INFO - Added camera 15 to processing queue
+2025-09-13 03:28:07,910 - __main__ - ERROR - Too many consecutive failures for camera 13
+2025-09-13 03:28:07,930 - __main__ - INFO - Finished processing camera 13
+2025-09-13 03:28:07,931 - __main__ - INFO - Starting to process camera 13
+2025-09-13 03:28:09,553 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:28:09,560 - __main__ - INFO - Processing camera 13 for 30 seconds
+2025-09-13 03:28:29,232 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:28:29,233 - __main__ - INFO - Added camera 13 to processing queue
+2025-09-13 03:28:29,233 - __main__ - INFO - Added camera 14 to processing queue
+2025-09-13 03:28:29,233 - __main__ - INFO - Added camera 15 to processing queue
+2025-09-13 03:28:31,005 - __main__ - ERROR - Too many consecutive failures for camera 13
+2025-09-13 03:28:31,026 - __main__ - INFO - Finished processing camera 13
+2025-09-13 03:28:31,026 - __main__ - INFO - Starting to process camera 13
+2025-09-13 03:28:33,061 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:28:33,066 - __main__ - INFO - Processing camera 13 for 30 seconds
+2025-09-13 03:28:54,222 - __main__ - ERROR - Too many consecutive failures for camera 13
+2025-09-13 03:28:54,239 - __main__ - INFO - Finished processing camera 13
+2025-09-13 03:28:54,240 - __main__ - INFO - Starting to process camera 14
+2025-09-13 03:28:58,390 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/6200832/
+2025-09-13 03:28:58,397 - __main__ - INFO - Processing camera 14 for 30 seconds
+2025-09-13 03:29:00,043 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:29:00,045 - __main__ - INFO - Added camera 13 to processing queue
+2025-09-13 03:29:00,045 - __main__ - INFO - Added camera 14 to processing queue
+2025-09-13 03:29:00,045 - __main__ - INFO - Added camera 15 to processing queue
+2025-09-13 03:29:24,504 - __main__ - INFO - Finished processing camera 14
+2025-09-13 03:29:24,505 - __main__ - INFO - Starting to process camera 13
+2025-09-13 03:29:26,750 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:29:26,756 - __main__ - INFO - Processing camera 13 for 30 seconds
+2025-09-13 03:29:30,527 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:29:30,528 - __main__ - INFO - Added camera 13 to processing queue
+2025-09-13 03:29:30,528 - __main__ - INFO - Added camera 14 to processing queue
+2025-09-13 03:29:30,530 - __main__ - INFO - Added camera 15 to processing queue
+2025-09-13 03:29:52,601 - __main__ - ERROR - Too many consecutive failures for camera 13
+2025-09-13 03:29:52,617 - __main__ - INFO - Finished processing camera 13
+2025-09-13 03:29:52,617 - __main__ - INFO - Starting to process camera 13
+2025-09-13 03:29:54,350 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:29:54,356 - __main__ - INFO - Processing camera 13 for 30 seconds
+2025-09-13 03:30:01,015 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:30:01,017 - __main__ - INFO - Added camera 13 to processing queue
+2025-09-13 03:30:01,017 - __main__ - INFO - Added camera 14 to processing queue
+2025-09-13 03:30:01,017 - __main__ - INFO - Added camera 15 to processing queue
+2025-09-13 03:30:20,705 - __main__ - ERROR - Too many consecutive failures for camera 13
+2025-09-13 03:30:20,719 - __main__ - INFO - Finished processing camera 13
+2025-09-13 03:30:20,720 - __main__ - INFO - Starting to process camera 13
+2025-09-13 03:30:23,449 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:30:23,454 - __main__ - INFO - Processing camera 13 for 30 seconds
+2025-09-13 03:30:31,513 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:30:31,515 - __main__ - INFO - Added camera 13 to processing queue
+2025-09-13 03:30:31,515 - __main__ - INFO - Added camera 14 to processing queue
+2025-09-13 03:30:31,515 - __main__ - INFO - Added camera 15 to processing queue
+2025-09-13 03:30:50,836 - __main__ - INFO - Finished processing camera 13
+2025-09-13 03:30:50,838 - __main__ - INFO - Starting to process camera 13
+2025-09-13 03:30:52,543 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:30:52,549 - __main__ - INFO - Processing camera 13 for 30 seconds
+2025-09-13 03:31:01,995 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:31:01,996 - __main__ - INFO - Added camera 13 to processing queue
+2025-09-13 03:31:01,997 - __main__ - INFO - Added camera 14 to processing queue
+2025-09-13 03:31:01,997 - __main__ - INFO - Added camera 15 to processing queue
+2025-09-13 03:31:18,407 - __main__ - ERROR - Too many consecutive failures for camera 13
+2025-09-13 03:31:18,429 - __main__ - INFO - Finished processing camera 13
+2025-09-13 03:31:18,430 - __main__ - INFO - Starting to process camera 13
+2025-09-13 03:31:21,255 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:31:21,261 - __main__ - INFO - Processing camera 13 for 30 seconds
+2025-09-13 03:31:32,494 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:31:32,495 - __main__ - INFO - Added camera 13 to processing queue
+2025-09-13 03:31:32,496 - __main__ - INFO - Added camera 14 to processing queue
+2025-09-13 03:31:32,496 - __main__ - INFO - Added camera 15 to processing queue
+2025-09-13 03:31:47,544 - __main__ - ERROR - Too many consecutive failures for camera 13
+2025-09-13 03:31:47,559 - __main__ - INFO - Finished processing camera 13
+2025-09-13 03:31:47,559 - __main__ - INFO - Starting to process camera 13
+2025-09-13 03:31:51,511 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:31:51,518 - __main__ - INFO - Processing camera 13 for 30 seconds
+2025-09-13 03:32:02,970 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:32:02,971 - __main__ - INFO - Added camera 13 to processing queue
+2025-09-13 03:32:02,971 - __main__ - INFO - Added camera 14 to processing queue
+2025-09-13 03:32:02,972 - __main__ - INFO - Added camera 15 to processing queue
+2025-09-13 03:32:17,617 - __main__ - INFO - Finished processing camera 13
+2025-09-13 03:32:17,619 - __main__ - INFO - Starting to process camera 13
+2025-09-13 03:32:19,465 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:32:19,471 - __main__ - INFO - Processing camera 13 for 30 seconds
+2025-09-13 03:32:33,479 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:32:33,481 - __main__ - INFO - Added camera 13 to processing queue
+2025-09-13 03:32:33,481 - __main__ - INFO - Added camera 14 to processing queue
+2025-09-13 03:32:33,483 - __main__ - INFO - Added camera 15 to processing queue
+2025-09-13 03:32:45,207 - __main__ - ERROR - Too many consecutive failures for camera 13
+2025-09-13 03:32:45,226 - __main__ - INFO - Finished processing camera 13
+2025-09-13 03:32:45,226 - __main__ - INFO - Starting to process camera 13
+2025-09-13 03:32:47,527 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:32:47,533 - __main__ - INFO - Processing camera 13 for 30 seconds
+2025-09-13 03:33:03,971 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:33:03,973 - __main__ - INFO - Added camera 13 to processing queue
+2025-09-13 03:33:03,973 - __main__ - INFO - Added camera 14 to processing queue
+2025-09-13 03:33:03,973 - __main__ - INFO - Added camera 15 to processing queue
+2025-09-13 03:33:15,352 - __main__ - INFO - Finished processing camera 13
+2025-09-13 03:33:15,353 - __main__ - INFO - Starting to process camera 13
+2025-09-13 03:33:19,827 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:33:19,830 - __main__ - INFO - Processing camera 13 for 30 seconds
+2025-09-13 03:33:35,376 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:33:35,377 - __main__ - INFO - Added camera 13 to processing queue
+2025-09-13 03:33:35,378 - __main__ - INFO - Added camera 14 to processing queue
+2025-09-13 03:33:35,378 - __main__ - INFO - Added camera 15 to processing queue
+2025-09-13 03:33:45,369 - __main__ - INFO - Finished processing camera 13
+2025-09-13 03:33:45,369 - __main__ - INFO - Starting to process camera 13
+2025-09-13 03:33:47,553 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:33:47,558 - __main__ - INFO - Processing camera 13 for 30 seconds
+2025-09-13 03:34:05,799 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:34:05,800 - __main__ - INFO - Added camera 13 to processing queue
+2025-09-13 03:34:05,801 - __main__ - INFO - Added camera 14 to processing queue
+2025-09-13 03:34:05,801 - __main__ - INFO - Added camera 15 to processing queue
+2025-09-13 03:34:15,545 - __main__ - INFO - Finished processing camera 13
+2025-09-13 03:34:15,546 - __main__ - INFO - Starting to process camera 13
+2025-09-13 03:34:17,391 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:34:17,398 - __main__ - INFO - Processing camera 13 for 30 seconds
+2025-09-13 03:34:37,326 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:34:37,327 - __main__ - INFO - Added camera 13 to processing queue
+2025-09-13 03:34:37,327 - __main__ - INFO - Added camera 14 to processing queue
+2025-09-13 03:34:37,327 - __main__ - INFO - Added camera 15 to processing queue
+2025-09-13 03:34:45,833 - __main__ - INFO - Finished processing camera 13
+2025-09-13 03:34:45,834 - __main__ - INFO - Starting to process camera 13
+2025-09-13 03:34:50,275 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:34:50,281 - __main__ - INFO - Processing camera 13 for 30 seconds
+2025-09-13 03:35:08,056 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:35:08,058 - __main__ - INFO - Added camera 13 to processing queue
+2025-09-13 03:35:08,058 - __main__ - INFO - Added camera 14 to processing queue
+2025-09-13 03:35:08,058 - __main__ - INFO - Added camera 15 to processing queue
+2025-09-13 03:35:15,889 - __main__ - INFO - Finished processing camera 13
+2025-09-13 03:35:15,890 - __main__ - INFO - Starting to process camera 13
+2025-09-13 03:35:17,942 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:35:17,948 - __main__ - INFO - Processing camera 13 for 30 seconds
+2025-09-13 03:35:38,501 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:35:38,505 - __main__ - INFO - Added camera 13 to processing queue
+2025-09-13 03:35:38,505 - __main__ - INFO - Added camera 14 to processing queue
+2025-09-13 03:35:38,507 - __main__ - INFO - Added camera 15 to processing queue
+2025-09-13 03:35:45,948 - __main__ - INFO - Finished processing camera 13
+2025-09-13 03:35:45,950 - __main__ - INFO - Starting to process camera 13
+2025-09-13 03:35:47,679 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:35:47,692 - __main__ - INFO - Processing camera 13 for 30 seconds
+2025-09-13 03:36:08,905 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:36:08,906 - __main__ - INFO - Added camera 13 to processing queue
+2025-09-13 03:36:08,906 - __main__ - INFO - Added camera 14 to processing queue
+2025-09-13 03:36:08,907 - __main__ - INFO - Added camera 15 to processing queue
+2025-09-13 03:36:15,983 - __main__ - INFO - Finished processing camera 13
+2025-09-13 03:36:15,983 - __main__ - INFO - Starting to process camera 13
+2025-09-13 03:36:18,206 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:36:18,211 - __main__ - INFO - Processing camera 13 for 30 seconds
+2025-09-13 03:36:37,442 - __main__ - ERROR - Too many consecutive failures for camera 13
+2025-09-13 03:36:37,459 - __main__ - INFO - Finished processing camera 13
+2025-09-13 03:36:37,460 - __main__ - INFO - Starting to process camera 14
+2025-09-13 03:36:39,302 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:36:39,303 - __main__ - INFO - Added camera 13 to processing queue
+2025-09-13 03:36:39,303 - __main__ - INFO - Added camera 14 to processing queue
+2025-09-13 03:36:39,303 - __main__ - INFO - Added camera 15 to processing queue
+2025-09-13 03:36:41,426 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/6200832/
+2025-09-13 03:36:41,432 - __main__ - INFO - Processing camera 14 for 30 seconds
+2025-09-13 03:37:07,561 - __main__ - INFO - Finished processing camera 14
+2025-09-13 03:37:07,561 - __main__ - INFO - Starting to process camera 13
+2025-09-13 03:37:09,237 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:37:09,241 - __main__ - INFO - Processing camera 13 for 30 seconds
+2025-09-13 03:37:09,752 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:37:09,752 - __main__ - INFO - Added camera 13 to processing queue
+2025-09-13 03:37:09,753 - __main__ - INFO - Added camera 14 to processing queue
+2025-09-13 03:37:09,753 - __main__ - INFO - Added camera 15 to processing queue
+2025-09-13 03:37:27,404 - __main__ - ERROR - Too many consecutive failures for camera 13
+2025-09-13 03:37:27,418 - __main__ - INFO - Finished processing camera 13
+2025-09-13 03:37:27,418 - __main__ - INFO - Starting to process camera 13
+2025-09-13 03:37:29,050 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:37:29,057 - __main__ - INFO - Processing camera 13 for 30 seconds
+2025-09-13 03:37:40,479 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:37:40,479 - __main__ - INFO - Added camera 13 to processing queue
+2025-09-13 03:37:40,479 - __main__ - INFO - Added camera 14 to processing queue
+2025-09-13 03:37:40,479 - __main__ - INFO - Added camera 15 to processing queue
+2025-09-13 03:37:46,060 - __main__ - ERROR - Too many consecutive failures for camera 13
+2025-09-13 03:37:46,072 - __main__ - INFO - Finished processing camera 13
+2025-09-13 03:37:46,072 - __main__ - INFO - Starting to process camera 13
+2025-09-13 03:37:47,986 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:37:47,992 - __main__ - INFO - Processing camera 13 for 30 seconds
+2025-09-13 03:38:05,376 - __main__ - ERROR - Too many consecutive failures for camera 13
+2025-09-13 03:38:05,388 - __main__ - INFO - Finished processing camera 13
+2025-09-13 03:38:05,388 - __main__ - INFO - Starting to process camera 14
+2025-09-13 03:38:09,572 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/6200832/
+2025-09-13 03:38:09,576 - __main__ - INFO - Processing camera 14 for 30 seconds
+2025-09-13 03:38:10,893 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:38:10,893 - __main__ - INFO - Added camera 13 to processing queue
+2025-09-13 03:38:10,894 - __main__ - INFO - Added camera 14 to processing queue
+2025-09-13 03:38:10,894 - __main__ - INFO - Added camera 15 to processing queue
+2025-09-13 03:38:35,669 - __main__ - INFO - Finished processing camera 14
+2025-09-13 03:38:35,669 - __main__ - INFO - Starting to process camera 13
+2025-09-13 03:38:37,571 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:38:37,574 - __main__ - INFO - Processing camera 13 for 30 seconds
+2025-09-13 03:38:41,328 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:38:41,329 - __main__ - INFO - Added camera 13 to processing queue
+2025-09-13 03:38:41,329 - __main__ - INFO - Added camera 14 to processing queue
+2025-09-13 03:38:41,330 - __main__ - INFO - Added camera 15 to processing queue
+2025-09-13 03:38:55,497 - __main__ - ERROR - Too many consecutive failures for camera 13
+2025-09-13 03:38:55,511 - __main__ - INFO - Finished processing camera 13
+2025-09-13 03:38:55,511 - __main__ - INFO - Starting to process camera 13
+2025-09-13 03:38:57,648 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:38:57,655 - __main__ - INFO - Processing camera 13 for 30 seconds
+2025-09-13 03:39:11,766 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:39:11,767 - __main__ - INFO - Added camera 13 to processing queue
+2025-09-13 03:39:11,767 - __main__ - INFO - Added camera 14 to processing queue
+2025-09-13 03:39:11,768 - __main__ - INFO - Added camera 15 to processing queue
+2025-09-13 03:39:15,756 - __main__ - ERROR - Too many consecutive failures for camera 13
+2025-09-13 03:39:15,785 - __main__ - INFO - Finished processing camera 13
+2025-09-13 03:39:15,785 - __main__ - INFO - Starting to process camera 13
+2025-09-13 03:39:18,459 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:39:18,463 - __main__ - INFO - Processing camera 13 for 30 seconds
+2025-09-13 03:39:18,905 - __main__ - INFO - Shutting down...
+2025-09-13 03:39:18,962 - __main__ - INFO - Finished processing camera 13
+2025-09-13 03:39:18,962 - __main__ - INFO - Stopped sequential camera processing thread
+2025-09-13 03:39:19,071 - __main__ - INFO - Shutdown complete
+2025-09-13 03:39:19,071 - __main__ - INFO - Camera refresh task cancelled
+2025-09-13 03:39:29,519 - __main__ - INFO - Starting Anomatrix...
+2025-09-13 03:39:29,966 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:39:29,967 - __main__ - INFO - Added camera 13 to processing queue
+2025-09-13 03:39:29,967 - __main__ - INFO - Added camera 14 to processing queue
+2025-09-13 03:39:29,967 - __main__ - INFO - Added camera 15 to processing queue
+2025-09-13 03:39:29,968 - __main__ - INFO - Starting to process camera 13
+2025-09-13 03:39:29,968 - __main__ - INFO - Started sequential camera processing thread
+2025-09-13 03:39:29,968 - __main__ - INFO - API started successfully
+2025-09-13 03:39:30,679 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:39:30,679 - __main__ - INFO - Added camera 13 to processing queue
+2025-09-13 03:39:30,680 - __main__ - INFO - Added camera 14 to processing queue
+2025-09-13 03:39:30,680 - __main__ - INFO - Added camera 15 to processing queue
+2025-09-13 03:39:32,596 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:39:32,597 - __main__ - INFO - Processing camera 13 for 30 seconds
+2025-09-13 03:39:40,418 - __main__ - INFO - Shutting down...
+2025-09-13 03:39:40,538 - __main__ - INFO - Finished processing camera 13
+2025-09-13 03:39:40,538 - __main__ - INFO - Stopped sequential camera processing thread
+2025-09-13 03:39:40,634 - __main__ - INFO - Shutdown complete
+2025-09-13 03:39:40,635 - __main__ - INFO - Camera refresh task cancelled
+2025-09-13 03:43:21,226 - __main__ - INFO - Starting Anomatrix...
+2025-09-13 03:43:21,646 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:43:21,648 - __main__ - INFO - Starting parallel processing for camera 13
+2025-09-13 03:43:21,649 - __main__ - INFO - Started parallel processing for camera 13
+2025-09-13 03:43:21,651 - __main__ - INFO - Starting parallel processing for camera 14
+2025-09-13 03:43:21,652 - __main__ - INFO - Started parallel processing for camera 14
+2025-09-13 03:43:21,654 - __main__ - INFO - Starting parallel processing for camera 15
+2025-09-13 03:43:21,654 - __main__ - INFO - Started parallel processing for camera 15
+2025-09-13 03:43:21,654 - __main__ - INFO - API started successfully
+2025-09-13 03:43:22,378 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:43:23,494 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:43:28,867 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/6200832/
+2025-09-13 03:43:40,881 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/7777757/
+2025-09-13 03:43:45,875 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:43:52,847 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:44:09,734 - __main__ - ERROR - Too many consecutive failures for camera 13
+2025-09-13 03:44:09,778 - __main__ - INFO - Stopped processing camera 13
+2025-09-13 03:44:23,561 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:44:23,562 - __main__ - INFO - Started parallel processing for camera 13
+2025-09-13 03:44:23,562 - __main__ - INFO - Starting parallel processing for camera 13
+2025-09-13 03:44:27,121 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:44:54,014 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:45:06,568 - __main__ - ERROR - Too many consecutive failures for camera 13
+2025-09-13 03:45:06,591 - __main__ - INFO - Stopped processing camera 13
+2025-09-13 03:45:24,718 - __main__ - ERROR - Too many consecutive failures for camera 15
+2025-09-13 03:45:24,754 - __main__ - INFO - Stopped processing camera 15
+2025-09-13 03:45:25,467 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:45:25,468 - __main__ - INFO - Started parallel processing for camera 13
+2025-09-13 03:45:25,468 - __main__ - INFO - Starting parallel processing for camera 13
+2025-09-13 03:45:25,468 - __main__ - INFO - Started parallel processing for camera 15
+2025-09-13 03:45:25,469 - __main__ - INFO - Starting parallel processing for camera 15
+2025-09-13 03:45:28,291 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:45:39,724 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/7777757/
+2025-09-13 03:45:39,812 - __main__ - ERROR - Too many consecutive failures for camera 14
+2025-09-13 03:45:39,872 - __main__ - INFO - Stopped processing camera 14
+2025-09-13 03:45:56,289 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:45:56,290 - __main__ - INFO - Started parallel processing for camera 14
+2025-09-13 03:45:56,290 - __main__ - INFO - Starting parallel processing for camera 14
+2025-09-13 03:45:59,126 - __main__ - ERROR - Too many consecutive failures for camera 13
+2025-09-13 03:45:59,145 - __main__ - INFO - Stopped processing camera 13
+2025-09-13 03:46:02,194 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/6200832/
+2025-09-13 03:46:26,674 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:46:26,675 - __main__ - INFO - Started parallel processing for camera 13
+2025-09-13 03:46:26,675 - __main__ - INFO - Starting parallel processing for camera 13
+2025-09-13 03:46:30,858 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:46:57,182 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:47:14,741 - __main__ - ERROR - Too many consecutive failures for camera 15
+2025-09-13 03:47:14,773 - __main__ - INFO - Stopped processing camera 15
+2025-09-13 03:47:23,827 - __main__ - ERROR - Too many consecutive failures for camera 13
+2025-09-13 03:47:23,848 - __main__ - INFO - Stopped processing camera 13
+2025-09-13 03:47:27,671 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:47:27,672 - __main__ - INFO - Started parallel processing for camera 13
+2025-09-13 03:47:27,672 - __main__ - INFO - Started parallel processing for camera 15
+2025-09-13 03:47:27,672 - __main__ - INFO - Starting parallel processing for camera 13
+2025-09-13 03:47:27,672 - __main__ - INFO - Starting parallel processing for camera 15
+2025-09-13 03:47:31,639 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:47:44,169 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/7777757/
+2025-09-13 03:47:58,464 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:48:18,546 - __main__ - ERROR - Too many consecutive failures for camera 13
+2025-09-13 03:48:18,580 - __main__ - INFO - Stopped processing camera 13
+2025-09-13 03:48:25,938 - __main__ - ERROR - Too many consecutive failures for camera 14
+2025-09-13 03:48:25,972 - __main__ - INFO - Stopped processing camera 14
+2025-09-13 03:48:29,235 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:48:29,236 - __main__ - INFO - Started parallel processing for camera 13
+2025-09-13 03:48:29,236 - __main__ - INFO - Starting parallel processing for camera 13
+2025-09-13 03:48:29,237 - __main__ - INFO - Started parallel processing for camera 14
+2025-09-13 03:48:29,237 - __main__ - INFO - Starting parallel processing for camera 14
+2025-09-13 03:48:32,312 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:48:38,166 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/6200832/
+2025-09-13 03:48:59,694 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:49:08,228 - __main__ - ERROR - Too many consecutive failures for camera 13
+2025-09-13 03:49:08,241 - __main__ - INFO - Stopped processing camera 13
+2025-09-13 03:49:15,482 - __main__ - ERROR - Too many consecutive failures for camera 15
+2025-09-13 03:49:15,537 - __main__ - INFO - Stopped processing camera 15
+2025-09-13 03:49:30,133 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:49:30,134 - __main__ - INFO - Started parallel processing for camera 13
+2025-09-13 03:49:30,134 - __main__ - INFO - Started parallel processing for camera 15
+2025-09-13 03:49:30,135 - __main__ - INFO - Starting parallel processing for camera 13
+2025-09-13 03:49:30,135 - __main__ - INFO - Starting parallel processing for camera 15
+2025-09-13 03:49:33,055 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:49:45,584 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/7777757/
+2025-09-13 03:50:01,269 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:50:12,397 - __main__ - ERROR - Too many consecutive failures for camera 13
+2025-09-13 03:50:12,417 - __main__ - INFO - Stopped processing camera 13
+2025-09-13 03:50:23,693 - __main__ - ERROR - Too many consecutive failures for camera 14
+2025-09-13 03:50:23,729 - __main__ - INFO - Stopped processing camera 14
+2025-09-13 03:50:31,728 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:50:31,729 - __main__ - INFO - Started parallel processing for camera 13
+2025-09-13 03:50:31,729 - __main__ - INFO - Starting parallel processing for camera 13
+2025-09-13 03:50:31,729 - __main__ - INFO - Started parallel processing for camera 14
+2025-09-13 03:50:31,729 - __main__ - INFO - Starting parallel processing for camera 14
+2025-09-13 03:50:35,520 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:50:43,482 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/6200832/
+2025-09-13 03:51:02,244 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:51:07,433 - __main__ - ERROR - Too many consecutive failures for camera 15
+2025-09-13 03:51:07,464 - __main__ - INFO - Stopped processing camera 15
+2025-09-13 03:51:13,339 - __main__ - ERROR - Too many consecutive failures for camera 13
+2025-09-13 03:51:13,360 - __main__ - INFO - Stopped processing camera 13
+2025-09-13 03:51:32,789 - __main__ - INFO - Fetched 3 cameras from backend
+2025-09-13 03:51:32,789 - __main__ - INFO - Started parallel processing for camera 13
+2025-09-13 03:51:32,789 - __main__ - INFO - Starting parallel processing for camera 13
+2025-09-13 03:51:32,789 - __main__ - INFO - Started parallel processing for camera 15
+2025-09-13 03:51:32,789 - __main__ - INFO - Starting parallel processing for camera 15
+2025-09-13 03:51:35,498 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/853889/
+2025-09-13 03:51:52,040 - __main__ - INFO - Successfully connected to RTSP stream: https://www.pexels.com/download/video/7777757/
+2025-09-13 03:51:59,208 - __main__ - INFO - Shutting down...
+2025-09-13 03:51:59,231 - __main__ - INFO - Stopped processing camera 14
+2025-09-13 03:51:59,248 - __main__ - INFO - Stopped processing camera 14
+2025-09-13 03:51:59,278 - __main__ - INFO - Stopped processing camera 13
+2025-09-13 03:51:59,305 - __main__ - INFO - Stopped processing camera 13
+2025-09-13 03:51:59,313 - __main__ - INFO - Stopped processing camera 15
+2025-09-13 03:51:59,330 - __main__ - ERROR - Error processing frame for camera 15: Unknown C++ exception from OpenCV code
+2025-09-13 03:51:59,434 - __main__ - INFO - Stopped processing camera 15
+2025-09-13 03:51:59,588 - __main__ - INFO - Shutdown complete
+2025-09-13 03:51:59,589 - __main__ - INFO - Camera refresh task cancelled

@@ -4,7 +4,6 @@ from pydantic import BaseModel, validator
 from typing import List, Dict, Optional
 import asyncio
 import aiohttp
-import threading
 import time
 import cv2
 import numpy as np
@@ -12,9 +11,10 @@ import base64
 import logging
 from contextlib import asynccontextmanager
 from ultralytics import YOLO
-import queue
 import os
 import gc
+from concurrent.futures import ThreadPoolExecutor
+import concurrent.futures
 
 logging.basicConfig(
     level=logging.INFO,
@@ -38,12 +38,13 @@ class DetectionResult(BaseModel):
     threshold: float
     heatmap: str
 
-camera_queue = queue.Queue()
+# Global variables for parallel processing
 detection_results: Dict[int, DetectionResult] = {}
+active_camera_processors: Dict[int, 'CameraProcessor'] = {}
 start_time = time.time()
-current_processing_camera = None
-processing_thread = None
-is_processing = False
+processing_executor: Optional[ThreadPoolExecutor] = None
+is_system_running = False
+cameras_list: List[CameraInfo] = []
 
 CONFIG = {
     'backend_url': "http://drifters.runasp.net/api/Home/rtsp",
@@ -55,7 +56,9 @@ CONFIG = {
     'detection_confidence_threshold': 0.5,
     'heatmap_decay_factor': 0.995,
     'opencv_timeout': 10000000,
-    'processing_duration_per_camera': 30
+    'processing_duration_per_camera': 30,
+    'max_concurrent_cameras': 5,
+    'camera_restart_delay': 5
 }
 
 ACTIVITY_THRESHOLDS = {
@@ -91,77 +94,72 @@ os.environ.update({
 model = YOLO(CONFIG['model_path'], task="detect")
 class_names = model.names
 
-class SequentialCameraProcessor:
-    def __init__(self):
-        self.current_camera = None
+class CameraProcessor:
+    def __init__(self, camera_info: CameraInfo):
+        self.camera_info = camera_info
         self.cap = None
         self.backSub = None
         self.heatmap = None
         self.prev_boxes = []
         self.standing_duration = {}
         self.frame_count = 0
-        self.processing_start_time = None
         self.abnormal_threshold = 10
         self.proximity_threshold = 100
         self.crowd_density_threshold = 0.3
+        self.is_running = False
+        self.last_update = time.time()
         
-    def process_camera_queue(self):
-        global current_processing_camera, is_processing
-        
-        while is_processing:
-            try:
-                try:
-                    camera_info = camera_queue.get(timeout=5)
-                    current_processing_camera = camera_info
-                    logger.info(f"Starting to process camera {camera_info.cam_id}")
-                except queue.Empty:
-                    logger.debug("No cameras in queue, waiting...")
-                    continue
-                
-                self._process_single_camera(camera_info)
-                
-                camera_queue.task_done()
-                current_processing_camera = None
-                
-            except Exception as e:
-                logger.error(f"Error in camera queue processing: {e}")
-                time.sleep(1)
-    
-    def _process_single_camera(self, camera_info: CameraInfo):
-        processing_duration = CONFIG['processing_duration_per_camera']
-        start_time = time.time()
-        
+    def start_processing(self):
+        self.is_running = True
         self._reset_camera_state()
-        self.processing_start_time = start_time
         
-        self.cap = self._create_capture(camera_info.rtsp)
+        logger.info(f"Starting parallel processing for camera {self.camera_info.cam_id}")
+        
+        try:
+            self._process_camera()
+        except Exception as e:
+            logger.error(f"Error in camera processor {self.camera_info.cam_id}: {e}")
+        finally:
+            self.stop_processing()
+            
+    def stop_processing(self):
+        self.is_running = False
+        if self.cap:
+            self.cap.release()
+            self.cap = None
+        logger.info(f"Stopped processing camera {self.camera_info.cam_id}")
+        
+        if self.camera_info.cam_id in active_camera_processors:
+            del active_camera_processors[self.camera_info.cam_id]
+    
+    def _process_camera(self):
+        self.cap = self._create_capture(self.camera_info.rtsp)
         if not self.cap:
-            logger.error(f"Failed to create capture for camera {camera_info.cam_id}")
+            logger.error(f"Failed to create capture for camera {self.camera_info.cam_id}")
             return
         
         self.backSub = cv2.createBackgroundSubtractorMOG2(
             history=500, varThreshold=16, detectShadows=True
         )
         
-        logger.info(f"Processing camera {camera_info.cam_id} for {processing_duration} seconds")
-        
         consecutive_failures = 0
         max_consecutive_failures = 10
         
-        while (time.time() - start_time) < processing_duration and is_processing:
+        while self.is_running and is_system_running:
             try:
                 ret, frame = self.cap.read()
                 
                 if not ret or frame is None:
                     consecutive_failures += 1
                     if consecutive_failures >= max_consecutive_failures:
-                        logger.error(f"Too many consecutive failures for camera {camera_info.cam_id}")
+                        logger.error(f"Too many consecutive failures for camera {self.camera_info.cam_id}")
                         break
                     time.sleep(0.1)
                     continue
                 
                 consecutive_failures = 0
                 self.frame_count += 1
+                self.last_update = time.time()
                 
                 if self.frame_count % CONFIG['processing_interval'] != 0:
                     continue
@@ -172,20 +170,14 @@ class SequentialCameraProcessor:
                 try:
                     frame = cv2.resize(frame, (1280, 720), interpolation=cv2.INTER_LINEAR)
                 except Exception as e:
-                    logger.error(f"Error resizing frame: {e}")
+                    logger.error(f"Error resizing frame for camera {self.camera_info.cam_id}: {e}")
                     continue
                 
-                self._process_frame(frame, camera_info.cam_id)
+                self._process_frame(frame)
                 
             except Exception as e:
-                logger.error(f"Error processing frame for camera {camera_info.cam_id}: {e}")
+                logger.error(f"Error processing frame for camera {self.camera_info.cam_id}: {e}")
                 time.sleep(0.1)
-        
-        if self.cap:
-            self.cap.release()
-            self.cap = None
-        
-        logger.info(f"Finished processing camera {camera_info.cam_id}")
     
     def _create_capture(self, rtsp_url: str) -> Optional[cv2.VideoCapture]:
         try:
@@ -246,7 +238,7 @@ class SequentialCameraProcessor:
         except Exception:
             return False
     
-    def _process_frame(self, frame, camera_id: int):
+    def _process_frame(self, frame):
         try:
             is_crowded, fg_mask, crowd_density = self._analyze_crowd_behavior(frame)
             self.heatmap = self._update_heatmap_with_decay(self.heatmap, fg_mask)
@@ -254,7 +246,7 @@ class SequentialCameraProcessor:
             try:
                 results = model(frame, verbose=False, conf=CONFIG['detection_confidence_threshold'])
             except Exception as e:
-                logger.error(f"YOLO detection failed for camera {camera_id}: {e}")
+                logger.error(f"YOLO detection failed for camera {self.camera_info.cam_id}: {e}")
                 return
             
             current_boxes = []
@@ -282,7 +274,6 @@ class SequentialCameraProcessor:
                         box_center = ((x1 + x2) // 2, (y1 + y2) // 2)
                         box_id = f"{box_center[0]}_{box_center[1]}"
                         
-                        # Track standing duration
                         activity_duration = 0
                         if class_label == 'standing':
                             if box_id not in self.standing_duration:
@@ -294,7 +285,6 @@ class SequentialCameraProcessor:
                         current_boxes.append((x1, y1, x2, y2, class_label, confidence))
                         detected_activities.append(class_label)
                         
-                        # Check for abnormal activity
                         sudden_movement = self._detect_sudden_movement(self.prev_boxes, current_boxes)
                         is_abnormal = self._is_activity_abnormal(
                             class_label, crowd_density, sudden_movement, activity_duration, confidence
@@ -309,7 +299,6 @@ class SequentialCameraProcessor:
             
             self.prev_boxes = current_boxes.copy()
             
-            # Generate results
             try:
                 heatmap_b64 = self._generate_heatmap_base64()
                 status = "abnormal" if abnormal_activities else "normal"
@@ -318,8 +307,8 @@ class SequentialCameraProcessor:
                 )
                 threshold = ACTIVITY_THRESHOLDS.get(primary_activity, {}).get("threshold", 0.3)
                 
-                detection_results[camera_id] = DetectionResult(
-                    camera_id=camera_id,
+                detection_results[self.camera_info.cam_id] = DetectionResult(
+                    camera_id=self.camera_info.cam_id,
                     status=status,
                     crowd_density=round(crowd_density, 3),
                     activity_type=primary_activity,
@@ -328,10 +317,10 @@ class SequentialCameraProcessor:
                 )
                 
             except Exception as e:
-                logger.error(f"Error generating detection results for camera {camera_id}: {e}")
+                logger.error(f"Error generating detection results for camera {self.camera_info.cam_id}: {e}")
                 
         except Exception as e:
-            logger.error(f"Error in _process_frame for camera {camera_id}: {e}")
+            logger.error(f"Error in _process_frame for camera {self.camera_info.cam_id}: {e}")
     
     def _analyze_crowd_behavior(self, frame):
         fg_mask = self.backSub.apply(frame)
@@ -413,7 +402,62 @@ class SequentialCameraProcessor:
         threshold = activity_config["threshold"]
         return crowd_density > threshold
 
-processor = SequentialCameraProcessor()
+class ParallelCameraManager:
+    def __init__(self):
+        self.executor = ThreadPoolExecutor(max_workers=CONFIG['max_concurrent_cameras'])
+        self.camera_futures: Dict[int, concurrent.futures.Future] = {}
+        
+    def start_camera_processing(self, cameras: List[CameraInfo]):
+        global active_camera_processors
+        
+        current_camera_ids = {cam.cam_id for cam in cameras}
+        cameras_to_stop = set(active_camera_processors.keys()) - current_camera_ids
+        
+        for cam_id in cameras_to_stop:
+            self.stop_camera_processing(cam_id)
+        
+        for camera in cameras:
+            if camera.cam_id not in active_camera_processors:
+                self.start_single_camera(camera)
+            else:
+                processor = active_camera_processors[camera.cam_id]
+                if not processor.is_running or (time.time() - processor.last_update) > 60:
+                    logger.info(f"Restarting camera {camera.cam_id} - appears to be stuck")
+                    self.stop_camera_processing(camera.cam_id)
+                    time.sleep(CONFIG['camera_restart_delay'])
+                    self.start_single_camera(camera)
+    
+    def start_single_camera(self, camera: CameraInfo):
+        try:
+            processor = CameraProcessor(camera)
+            active_camera_processors[camera.cam_id] = processor
+            
+            future = self.executor.submit(processor.start_processing)
+            self.camera_futures[camera.cam_id] = future
+            
+            logger.info(f"Started parallel processing for camera {camera.cam_id}")
+            
+        except Exception as e:
+            logger.error(f"Error starting camera {camera.cam_id}: {e}")
+    
+    def stop_camera_processing(self, camera_id: int):
+        if camera_id in active_camera_processors:
+            processor = active_camera_processors[camera_id]
+            processor.stop_processing()
+            
+        if camera_id in self.camera_futures:
+            future = self.camera_futures[camera_id]
+            if not future.done():
+                future.cancel()
+            del self.camera_futures[camera_id]
+    
+    def stop_all_cameras(self):
+        for camera_id in list(active_camera_processors.keys()):
+            self.stop_camera_processing(camera_id)
+        
+        self.executor.shutdown(wait=True)
+
+camera_manager = ParallelCameraManager()
 
 async def fetch_cameras_from_backend() -> List[CameraInfo]:
     try:
@@ -441,23 +485,15 @@ async def fetch_cameras_from_backend() -> List[CameraInfo]:
         logger.error(f"Error fetching cameras from backend: {e}")
         return []
 
-def populate_camera_queue(cameras: List[CameraInfo]):
-    while not camera_queue.empty():
-        try:
-            camera_queue.get_nowait()
-        except queue.Empty:
-            break
-    
-    for camera in cameras:
-        camera_queue.put(camera)
-        logger.info(f"Added camera {camera.cam_id} to processing queue")
-
 async def camera_refresh_task():
-    while True:
+    global cameras_list
+    
+    while is_system_running:
         try:
             cameras = await fetch_cameras_from_backend()
             if cameras:
-                populate_camera_queue(cameras)
+                cameras_list = cameras
+                camera_manager.start_camera_processing(cameras)
             await asyncio.sleep(CONFIG['camera_refresh_interval'])
         except asyncio.CancelledError:
             logger.info("Camera refresh task cancelled")
@@ -466,31 +502,17 @@ async def camera_refresh_task():
             logger.error(f"Error in camera refresh task: {e}")
             await asyncio.sleep(CONFIG['camera_refresh_interval'])
 
-def start_processing_thread():
-    global processing_thread, is_processing
-    
-    is_processing = True
-    processing_thread = threading.Thread(target=processor.process_camera_queue, daemon=True)
-    processing_thread.start()
-    logger.info("Started sequential camera processing thread")
-
-def stop_processing_thread():
-    global processing_thread, is_processing
-    
-    is_processing = False
-    if processing_thread and processing_thread.is_alive():
-        processing_thread.join(timeout=5)
-    logger.info("Stopped sequential camera processing thread")
-
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    global is_system_running, cameras_list
+    
     logger.info("Starting Anomatrix...")
+    is_system_running = True
     
     cameras = await fetch_cameras_from_backend()
     if cameras:
-        populate_camera_queue(cameras)
-    
-    start_processing_thread()
+        cameras_list = cameras
+        camera_manager.start_camera_processing(cameras)
     
     refresh_task = asyncio.create_task(camera_refresh_task())
     
@@ -499,16 +521,17 @@ async def lifespan(app: FastAPI):
     yield
     
     logger.info("Shutting down...")
+    is_system_running = False
     refresh_task.cancel()
-    stop_processing_thread()
+    camera_manager.stop_all_cameras()
     
     gc.collect()
     logger.info("Shutdown complete")
 
 app = FastAPI(
     title="Anomatrix", 
-    version="2.1.0",
-    description="Sequential Multi-Camera Anomaly Detection System",
+    version="3.0.0",
+    description="Parallel Multi-Camera Anomaly Detection System",
     lifespan=lifespan
 )
 
@@ -523,20 +546,30 @@ app.add_middleware(
 @app.get("/")
 async def root():
     return {
-        "message": "Anomatrix Sequential Processor", 
-        "version": "2.1.0",
-        "description": "Sequential Multi-Camera Anomaly Detection System"
+        "message": "Anomatrix", 
+        "version": "3.0.0",
+        "description": "Parallel Multi-Camera Anomaly Detection System"
     }
 
 @app.get("/status")
 async def get_status():
-    """Get current processing status"""
+    active_cameras = []
+    for cam_id, processor in active_camera_processors.items():
+        active_cameras.append({
+            "camera_id": cam_id,
+            "is_running": processor.is_running,
+            "last_update": processor.last_update,
+            "frames_processed": processor.frame_count
+        })
+    
     return {
-        "queue_size": camera_queue.qsize(),
-        "currently_processing": current_processing_camera.cam_id if current_processing_camera else None,
-        "is_processing": is_processing,
+        "total_cameras": len(cameras_list),
+        "active_processors": len(active_camera_processors),
+        "max_concurrent": CONFIG['max_concurrent_cameras'],
+        "is_system_running": is_system_running,
         "total_detections": len(detection_results),
-        "uptime_seconds": round(time.time() - start_time, 2)
+        "uptime_seconds": round(time.time() - start_time, 2),
+        "active_cameras": active_cameras
     }
 
 @app.get("/results", response_model=List[DetectionResult])
@@ -557,12 +590,14 @@ async def refresh_cameras_manually():
     try:
         cameras = await fetch_cameras_from_backend()
         if cameras:
-            populate_camera_queue(cameras)
+            global cameras_list
+            cameras_list = cameras
+            camera_manager.start_camera_processing(cameras)
             return {
                 "status": "success",
                 "message": "Cameras refreshed successfully", 
                 "camera_count": len(cameras),
-                "queue_size": camera_queue.qsize()
+                "active_processors": len(active_camera_processors)
             }
         else:
             return {
