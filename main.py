@@ -49,7 +49,7 @@ output_folder = "outputs"
 os.makedirs(output_folder, exist_ok=True)
 
 # cap = cv2.VideoCapture(0)
-cap = cv2.VideoCapture("https://www.pexels.com/download/video/6200832/")
+cap = cv2.VideoCapture("rtsp://192.168.1.8:8080/h246.sdp")
 
 frame_width = 1280
 frame_height = 720

@@ -1,6 +1,6 @@
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, validator
+from pydantic import BaseModel
 from typing import List, Dict, Optional
 import asyncio
 import aiohttp
@@ -38,7 +38,6 @@ class DetectionResult(BaseModel):
     threshold: float
     heatmap: str
 
-# Global variables for parallel processing
 detection_results: Dict[int, DetectionResult] = {}
 active_camera_processors: Dict[int, 'CameraProcessor'] = {}
 start_time = time.time()
@@ -47,9 +46,9 @@ is_system_running = False
 cameras_list: List[CameraInfo] = []
 
 CONFIG = {
-    'backend_url': "http://drifters.runasp.net/api/Home/rtsp",
+    'backend_url': "https://driftersieee.duckdns.org/api/Home/rtsp",
     'camera_refresh_interval': 30,
-    'model_path': "models/best_yolov8x.pt",
+    'model_path': "models/best_yolov8_improved.pt",
     'max_reconnect_attempts': 3,
     'frame_buffer_size': 1,
     'processing_interval': 3,
@@ -69,9 +68,9 @@ ACTIVITY_THRESHOLDS = {
     "crouching_with_weapon": {"threshold": 0.2, "confidence": 0.8},
     "cycling": {"threshold": 0.05, "confidence": 0.4},
     "motor_bike": {"threshold": 0.3, "confidence": 0.6},
-    "walking": {"threshold": 0.05, "confidence": 0.4},
-    "walking_with_weapon": {"threshold": 0.2, "confidence": 0.8},
-    "fighting": {"threshold": 0.1, "confidence": 0.9},
+    "walking": {"threshold": 0.5, "confidence": 0.4},
+    "walking_with_weapon": {"threshold": 0.2, "confidence": 0.5},
+    "fighting": {"threshold": 0.1, "confidence": 0.5},
     "standing": {"threshold": 0.3, "confidence": 0.4}
 }
 
@@ -373,10 +372,7 @@ class CameraProcessor:
             for prev_box in prev_boxes:
                 prev_center = ((prev_box[0] + prev_box[2]) // 2, (prev_box[1] + prev_box[3]) // 2)
                 
-                distance = np.sqrt(
-                    (prev_center[0] - curr_center[0]) ** 2 + 
-                    (prev_center[1] - curr_center[1]) ** 2
-                )
+                distance = np.sqrt((prev_center[0] - curr_center[0]) ** 2 + (prev_center[1] - curr_center[1]) ** 2)
                 
                 if distance > self.proximity_threshold:
                     return True
@@ -384,7 +380,7 @@ class CameraProcessor:
     
     def _is_activity_abnormal(self, activity: str, crowd_density: float, sudden_movement: bool, 
                              activity_duration: float = 0, confidence: float = 0.5) -> bool:
-        activity_config = ACTIVITY_THRESHOLDS.get(activity, {"threshold": 0.3, "confidence": 0.5})
+        activity_config = ACTIVITY_THRESHOLDS.get(activity, {"threshold": 0.3, "confidence": 0.2})
 
         if confidence < activity_config["confidence"]:
             return False
